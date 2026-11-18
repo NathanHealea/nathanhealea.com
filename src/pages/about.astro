@@ -1,0 +1,316 @@
+---
+import { join } from 'node:path';
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { initials } from '../lib/about';
+import { getAbout } from '../lib/collections';
+import { resumeLinkInfo } from '../lib/resume';
+
+const entry = await getAbout();
+const about = entry.data;
+const { Content } = await render(entry);
+const resume = resumeLinkInfo(about.resume, join(process.cwd(), 'public'));
+const studied = about.education[0];
+const facts = [
+	{ term: 'Based in', value: about.location },
+	{ term: 'Studied', value: studied && `${studied.credential}, ${studied.school}` },
+].filter((fact): fact is { term: string; value: string } => Boolean(fact.value));
+---
+
+<BaseLayout title="About | Nathan Healea" description={`About ${about.name}: ${about.headline}.`}>
+	<div class="about">
+		<div class="portrait" data-reveal>
+			<span class="initials" aria-hidden="true">{initials(about.name)}</span>
+		</div>
+
+		<div class="text">
+			<header data-reveal style="--reveal-order: 1">
+				<h1>{about.name}</h1>
+				<p class="lede">{about.headline}</p>
+			</header>
+
+			<div class="bio" data-reveal style="--reveal-order: 2">
+				<Content />
+			</div>
+
+			{
+				facts.length > 0 && (
+					<dl class="facts" data-reveal style="--reveal-order: 3">
+						{facts.map((fact) => (
+							<div>
+								<dt>{fact.term}</dt>
+								<dd>{fact.value}</dd>
+							</div>
+						))}
+					</dl>
+				)
+			}
+
+			{
+				resume && about.resume && (
+					<p class="resume" data-reveal style="--reveal-order: 4">
+						<a href={about.resume}>
+							Download résumé ({resume.format}, {resume.sizeKb} KB)
+						</a>
+					</p>
+				)
+			}
+
+			<section aria-labelledby="skills-h" data-reveal>
+				<h2 id="skills-h">Skills</h2>
+				<div class="groups">
+					{
+						about.skills.map((group) => (
+							<div>
+								<h3>{group.group}</h3>
+								<ul class="chips">
+									{group.items.map((item) => (
+										<li>{item}</li>
+									))}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section aria-labelledby="education-h" data-reveal>
+				<h2 id="education-h">Education</h2>
+				<ul class="rows">
+					{
+						about.education.map((item) => (
+							<li>
+								<span class="primary">{item.school}</span>
+								<span>{item.credential}</span>
+								{item.year && <time datetime={String(item.year)}>{item.year}</time>}
+							</li>
+						))
+					}
+				</ul>
+			</section>
+
+			{
+				about.social.length > 0 && (
+					<section aria-labelledby="elsewhere-h" data-reveal>
+						<h2 id="elsewhere-h">Elsewhere</h2>
+						<ul class="links">
+							{about.social.map((link) => (
+								<li>
+									<a href={link.url}>{link.label}</a>
+								</li>
+							))}
+						</ul>
+					</section>
+				)
+			}
+		</div>
+	</div>
+</BaseLayout>
+
+<style>
+	.about {
+		display: grid;
+		gap: 40px;
+		padding-top: clamp(48px, 8vw, 96px);
+	}
+
+	.portrait {
+		display: grid;
+		place-items: center;
+		width: min(100%, 240px);
+		aspect-ratio: 4 / 5;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-lg);
+		background: var(--color-surface);
+	}
+
+	.initials {
+		color: var(--color-line-strong);
+		font-size: clamp(3.5rem, 8vw, 7rem);
+		font-weight: 600;
+		letter-spacing: -0.06em;
+	}
+
+	h1 {
+		font-size: var(--text-title);
+		line-height: var(--leading-tight);
+		letter-spacing: var(--tracking-display);
+	}
+
+	.lede {
+		margin-top: 16px;
+		color: var(--color-muted);
+		font-size: var(--text-lede);
+		max-width: 48ch;
+	}
+
+	.bio {
+		display: grid;
+		gap: 16px;
+		margin-top: 32px;
+		max-width: 58ch;
+		color: var(--color-ink-2);
+		font-size: 18px;
+	}
+
+	.bio :global(a) {
+		color: var(--color-ink);
+		text-decoration-color: var(--color-accent);
+		text-underline-offset: 3px;
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+		gap: 1px;
+		margin-top: 40px;
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-md);
+		background: var(--color-line);
+	}
+
+	.facts div {
+		padding: 18px 20px;
+		background: var(--color-raised);
+	}
+
+	.facts dt {
+		color: var(--color-muted);
+		font-size: var(--text-caption);
+	}
+
+	.facts dd {
+		margin-top: 4px;
+		font-weight: 500;
+	}
+
+	.resume {
+		margin-top: 32px;
+	}
+
+	.resume a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--spacing-tap);
+		padding: 0 16px;
+		border-radius: var(--radius-sm);
+		background: var(--color-ink);
+		color: var(--color-bg);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		text-decoration: none;
+	}
+
+	.resume a:hover {
+		background: var(--color-ink-2);
+	}
+
+	section {
+		margin-top: 72px;
+		padding-top: 32px;
+		border-top: 1px solid var(--color-line);
+	}
+
+	h2 {
+		font-size: var(--text-heading);
+		letter-spacing: var(--tracking-heading);
+	}
+
+	.groups {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 24px 40px;
+		margin-top: 24px;
+	}
+
+	h3 {
+		color: var(--color-muted);
+		font-size: var(--text-small);
+		font-weight: 500;
+	}
+
+	.chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 12px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.chips li {
+		padding: 2px 8px;
+		border-radius: var(--radius-full);
+		background: var(--color-surface);
+		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: 12px;
+	}
+
+	.rows {
+		margin-top: 16px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.rows li {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 16px;
+		padding: 14px 0;
+		border-bottom: 1px solid var(--color-line);
+		color: var(--color-muted);
+		font-size: var(--text-ui);
+	}
+
+	.rows .primary {
+		color: var(--color-ink);
+		font-weight: 500;
+	}
+
+	.rows time {
+		margin-left: auto;
+	}
+
+	.links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 24px;
+		margin-top: 16px;
+		padding: 0;
+		list-style: none;
+	}
+
+	.links a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--spacing-tap);
+		color: var(--color-ink);
+		font-weight: 500;
+		text-decoration-color: var(--color-line-strong);
+		text-underline-offset: 4px;
+	}
+
+	.links a:hover {
+		color: var(--color-accent);
+	}
+
+	@media (min-width: 1000px) {
+		.about {
+			grid-template-columns: 4fr 8fr;
+			gap: 64px;
+		}
+
+		.portrait {
+			position: sticky;
+			top: calc(var(--spacing-header) + 40px);
+			align-self: start;
+			width: 100%;
+		}
+
+		.text {
+			min-width: 0;
+		}
+	}
+</style>
