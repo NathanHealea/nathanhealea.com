@@ -56,6 +56,11 @@ describe('resumeLinkInfo', () => {
     expect(() => resumeLinkInfo('/', publicDir)).toThrow('/');
   });
 
+  it('resumeLinkInfo throws when a directory is named like a file', () => {
+    mkdirSync(join(publicDir, 'dir.pdf'));
+    expect(() => resumeLinkInfo('/dir.pdf', publicDir)).toThrow('/dir.pdf');
+  });
+
   it('resumeLinkInfo throws when the file has no extension', () => {
     writeFileSync(join(publicDir, 'resume'), Buffer.alloc(10));
     expect(() => resumeLinkInfo('/resume', publicDir)).toThrow('/resume');

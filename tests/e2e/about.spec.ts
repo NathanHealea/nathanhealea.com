@@ -120,6 +120,18 @@ test('portrait sits beside then above', async ({ page }) => {
   expect(narrow.portrait.y + narrow.portrait.height, 'portrait bottom vs h1 top at 390px').toBeLessThanOrEqual(
     narrow.heading.y,
   );
+
+  await page.setViewportSize({ width: 1000, height: 800 });
+  const edgeWide = { portrait: (await portrait.boundingBox())!, heading: (await heading.boundingBox())! };
+  expect(edgeWide.portrait.x + edgeWide.portrait.width, 'portrait beside h1 at 1000px').toBeLessThanOrEqual(
+    edgeWide.heading.x,
+  );
+
+  await page.setViewportSize({ width: 999, height: 800 });
+  const edgeNarrow = { portrait: (await portrait.boundingBox())!, heading: (await heading.boundingBox())! };
+  expect(edgeNarrow.portrait.y + edgeNarrow.portrait.height, 'portrait above h1 at 999px').toBeLessThanOrEqual(
+    edgeNarrow.heading.y,
+  );
 });
 
 test.describe('without JavaScript', () => {
