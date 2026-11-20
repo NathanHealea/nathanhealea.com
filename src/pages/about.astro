@@ -1,20 +1,14 @@
 ---
-import { join } from 'node:path';
 import { render } from 'astro:content';
+import ResumeLink from '../components/ResumeLink.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { initials } from '../lib/about';
+import { aboutFacts, initials } from '../lib/about';
 import { getAbout } from '../lib/collections';
-import { resumeLinkInfo } from '../lib/resume';
 
 const entry = await getAbout();
 const about = entry.data;
 const { Content } = await render(entry);
-const resume = resumeLinkInfo(about.resume, join(process.cwd(), 'public'));
-const studied = about.education[0];
-const facts = [
-	{ term: 'Based in', value: about.location },
-	{ term: 'Studied', value: studied && `${studied.credential}, ${studied.school}` },
-].filter((fact): fact is { term: string; value: string } => Boolean(fact.value));
+const facts = aboutFacts(about.location, about.education);
 ---
 
 <BaseLayout title="About | Nathan Healea" description={`About ${about.name}: ${about.headline}.`}>
@@ -47,11 +41,9 @@ const facts = [
 			}
 
 			{
-				resume && about.resume && (
+				about.resume && (
 					<p class="resume" data-reveal style="--reveal-order: 4">
-						<a href={about.resume}>
-							Download résumé ({resume.format}, {resume.sizeKb} KB)
-						</a>
+						<ResumeLink href={about.resume} />
 					</p>
 				)
 			}
@@ -194,25 +186,6 @@ const facts = [
 
 	.resume {
 		margin-top: 32px;
-	}
-
-	.resume a {
-		display: inline-flex;
-		align-items: center;
-		min-height: var(--spacing-tap);
-		padding: 0 16px;
-		border: 1px solid var(--color-line);
-		border-radius: var(--radius-sm);
-		background: var(--color-raised);
-		color: var(--color-ink);
-		font-size: var(--text-ui);
-		font-weight: 500;
-		text-decoration: none;
-		transition: border-color 0.15s ease;
-	}
-
-	.resume a:hover {
-		border-color: var(--color-line-strong);
 	}
 
 	section {
