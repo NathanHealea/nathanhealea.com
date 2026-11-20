@@ -9,7 +9,7 @@ created: 2026-10-31
 approved: 2026-11-18
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
 version: 0.5.0
-review_approved:     # set by `wi accept`
+review_approved: 2026-11-19
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
 ---
@@ -112,3 +112,4 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-18 — Screenshots at 1440, 768, 390 in light and dark checked against the mockup; fixed education rows stopping at the 68ch measure and tightened section gaps. Full verify green.
 - 2026-11-19 — Review: fixed h1 size, ghost résumé button, résumé path containment/dir/extension checks, empty section guards; audit gaps closed with 1000/999px layout checks, dir.pdf test, aboutFacts helper and ResumeLink component tests. Second review cycle ran before the two refactors; they were verified by tests and a hand build.
 - 2026-11-19 — Staged: verification passed; version 0.4.0 → 0.5.0; no changelog file.
+- 2026-11-19 — Review approved.
