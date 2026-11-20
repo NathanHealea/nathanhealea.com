@@ -119,3 +119,4 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-19 — Changes requested: re-stage after pushing v10: bump from 0.5.0
 - 2026-11-19 — Resumed to address requested changes.
 - 2026-11-19 — Staged: verification passed; version 0.5.0 → 0.6.0; no changelog file.
+- 2026-11-19 — Review approved.
