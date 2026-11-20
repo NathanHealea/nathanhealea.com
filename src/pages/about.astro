@@ -193,16 +193,18 @@ const facts = [
 		align-items: center;
 		min-height: var(--spacing-tap);
 		padding: 0 16px;
+		border: 1px solid var(--color-line);
 		border-radius: var(--radius-sm);
-		background: var(--color-ink);
-		color: var(--color-bg);
+		background: var(--color-raised);
+		color: var(--color-ink);
 		font-size: var(--text-ui);
 		font-weight: 500;
 		text-decoration: none;
+		transition: border-color 0.15s ease;
 	}
 
 	.resume a:hover {
-		background: var(--color-ink-2);
+		border-color: var(--color-line-strong);
 	}
 
 	section {
