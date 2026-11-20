@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { initials } from '../../src/lib/about';
+import { aboutFacts, initials } from '../../src/lib/about';
 
 describe('initials', () => {
   it('initials takes the first letters of the first and last words', () => {
@@ -17,5 +17,27 @@ describe('initials', () => {
 
   it('initials ignores surrounding and extra whitespace', () => {
     expect(initials('  Placeholder   Name  ')).toBe('PN');
+  });
+});
+
+describe('aboutFacts', () => {
+  it('lists where the person is based and what they studied first', () => {
+    expect(
+      aboutFacts('Placeholder City', [
+        { school: 'Placeholder University', credential: 'Placeholder Degree', year: 2014 },
+        { school: 'Second School', credential: 'Second Credential' },
+      ]),
+    ).toEqual([
+      { term: 'Based in', value: 'Placeholder City' },
+      { term: 'Studied', value: 'Placeholder Degree, Placeholder University' },
+    ]);
+  });
+
+  it('omits Studied when there is no education', () => {
+    expect(aboutFacts('Placeholder City', [])).toEqual([{ term: 'Based in', value: 'Placeholder City' }]);
+  });
+
+  it('omits Based in when the location is blank', () => {
+    expect(aboutFacts('', [])).toEqual([]);
   });
 });
