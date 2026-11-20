@@ -83,9 +83,9 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 
 ## Implementation plan
 
-1. [ ] Write the résumé and initials helpers — touches `src/lib/resume.ts`, `src/lib/about.ts`, `tests/unit/resume.test.ts`, `tests/unit/about.test.ts` — tests T1, T2
-2. [ ] Build the about page — touches `src/pages/about.astro`, `tests/e2e/about.spec.ts` — tests T3, T4, T5
-3. [ ] Add `/about/` to the shared route sweeps and drop the nav-test skip — touches `tests/e2e/layout.spec.ts`, `tests/e2e/themes-a11y.spec.ts` — tests T6
+1. [x] Write the résumé and initials helpers — touches `src/lib/resume.ts`, `src/lib/about.ts`, `tests/unit/resume.test.ts`, `tests/unit/about.test.ts` — tests T1, T2
+2. [x] Build the about page — touches `src/pages/about.astro`, `tests/e2e/about.spec.ts` — tests T3, T4, T5
+3. [x] Add `/about/` to the shared route sweeps and drop the nav-test skip — touches `tests/e2e/layout.spec.ts`, `tests/e2e/themes-a11y.spec.ts` — tests T6
 
 **Must not change:** About schema field names and types; `getAbout()`; shell components and tokens (reuse, do not restyle); URL `/about/`.
 
@@ -106,3 +106,7 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-17 — Revised for the product-grade design: portrait slot, facts list, chips, Elsewhere section, reveal and both-theme checks; no placeholder PDF; route sweeps take `/about/`.
 - 2026-11-18 — Plan approved.
 - 2026-11-18 — Started implementation on branch story/about-page at 8d90aee.
+- 2026-11-18 — Rebased the unpushed branch onto local v10 (f1ac48b); wi start had cut it from origin/v10, which lacks the unpushed v0.5.0 release.
+- 2026-11-18 — Step 2: R8 checked by hand — resume: /missing.pdf fails the build naming the path; a 94,000-byte /resume.pdf renders 'Download résumé (PDF, 92 KB)'. Both edits reverted.
+- 2026-11-18 — Step 3: the theme sweep caught the initials in line-strong failing contrast; switched to muted (separate fix commit). Full verify green: typecheck, build, 82 unit, 61 e2e.
+- 2026-11-18 — Screenshots at 1440, 768, 390 in light and dark checked against the mockup; fixed education rows stopping at the 68ch measure and tightened section gaps. Full verify green.
