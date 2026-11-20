@@ -1,6 +1,6 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { resumeLinkInfo } from '../../src/lib/resume';
 
@@ -37,5 +37,27 @@ describe('resumeLinkInfo', () => {
     expect(resumeLinkInfo('/one-byte.pdf', publicDir)?.sizeKb).toBe(1);
     expect(resumeLinkInfo('/exact.pdf', publicDir)?.sizeKb).toBe(1);
     expect(resumeLinkInfo('/over.pdf', publicDir)?.sizeKb).toBe(2);
+  });
+
+  it('resumeLinkInfo throws when the path leaves the public directory', () => {
+    const outside = mkdtempSync(join(tmpdir(), 'resume-outside-'));
+    try {
+      writeFileSync(join(outside, 'secret.pdf'), Buffer.alloc(10));
+      const escape = `/../${basename(outside)}/secret.pdf`;
+      expect(() => resumeLinkInfo(escape, publicDir)).toThrow(escape);
+    } finally {
+      rmSync(outside, { recursive: true, force: true });
+    }
+  });
+
+  it('resumeLinkInfo throws when the path is a directory', () => {
+    mkdirSync(join(publicDir, 'docs'));
+    expect(() => resumeLinkInfo('/docs', publicDir)).toThrow('/docs');
+    expect(() => resumeLinkInfo('/', publicDir)).toThrow('/');
+  });
+
+  it('resumeLinkInfo throws when the file has no extension', () => {
+    writeFileSync(join(publicDir, 'resume'), Buffer.alloc(10));
+    expect(() => resumeLinkInfo('/resume', publicDir)).toThrow('/resume');
   });
 });
