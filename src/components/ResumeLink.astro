@@ -1,0 +1,36 @@
+---
+import { join } from 'node:path';
+import { resumeLinkInfo } from '../lib/resume';
+
+interface Props {
+	href: string;
+	publicDir?: string;
+}
+
+const { href, publicDir = join(process.cwd(), 'public') } = Astro.props;
+const info = resumeLinkInfo(href, publicDir);
+if (!info) throw new Error('ResumeLink needs a résumé path');
+---
+
+<a href={href}>Download résumé ({info.format}, {info.sizeKb} KB)</a>
+
+<style>
+	a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--spacing-tap);
+		padding: 0 16px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
+		background: var(--color-raised);
+		color: var(--color-ink);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		text-decoration: none;
+		transition: border-color 0.15s ease;
+	}
+
+	a:hover {
+		border-color: var(--color-line-strong);
+	}
+</style>

@@ -6,7 +6,7 @@ import { expectNoA11yViolations } from './helpers/a11y';
 const PROJECT_ROUTES = readdirSync(resolve(import.meta.dirname, '../../src/content/projects'))
   .filter((file) => file.endsWith('.md'))
   .map((file) => `/projects/${basename(file, '.md')}/`);
-const ROUTES = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/this-page-does-not-exist/'];
+const ROUTES = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/about/', '/this-page-does-not-exist/'];
 
 const THEMES = [
   { colorScheme: 'light', background: 'rgb(251, 251, 250)' },

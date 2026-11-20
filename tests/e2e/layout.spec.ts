@@ -5,11 +5,11 @@ import { expect, test, type Locator } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/a11y';
 
 const LAYOUT_ROUTES = ['/', '/404'];
-const REVEAL_ROUTES = ['/', '/experience/', '/projects/', '/404'];
+const REVEAL_ROUTES = ['/', '/experience/', '/projects/', '/about/', '/404'];
 const PROJECT_ROUTES = readdirSync(resolve(import.meta.dirname, '../../src/content/projects'))
   .filter((file) => file.endsWith('.md'))
   .map((file) => `/projects/${basename(file, '.md')}/`);
-const EVERY_ROUTE = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/this-page-does-not-exist/'];
+const EVERY_ROUTE = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/about/', '/this-page-does-not-exist/'];
 
 async function motionDurations(locator: Locator): Promise<string[]> {
   return locator.evaluate((element) => {
@@ -206,8 +206,7 @@ test('nav marks current section', async ({ page }) => {
     await expect(link).not.toHaveAttribute('aria-current', /.*/);
   }
 
-  // /about/ is not built yet (story about-page); nav-render.test.ts covers its marking.
-  for (const current of expected.filter(({ href }) => href !== '/about/')) {
+  for (const current of expected) {
     await page.goto(current.href);
     for (const { name, href } of expected) {
       const link = nav.getByRole('link', { name, exact: true });
