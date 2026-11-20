@@ -2,7 +2,7 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: about-page
-status: staged
+status: released
 branch: story/about-page
 worktree_path: /Users/nhealea/Personal/Development/nathanhealea/nathanhealea-com-worktrees/story-about-page
 created: 2026-10-31
@@ -11,7 +11,7 @@ commit_type:         # optional override for the release subject type (default: 
 version: 0.6.0
 review_approved: 2026-11-19
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.6.0
 ---
 
 # About page with résumé download
@@ -120,3 +120,4 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-19 — Resumed to address requested changes.
 - 2026-11-19 — Staged: verification passed; version 0.5.0 → 0.6.0; no changelog file.
 - 2026-11-19 — Review approved.
+- 2026-11-19 — Released 0.6.0 as v0.6.0.
