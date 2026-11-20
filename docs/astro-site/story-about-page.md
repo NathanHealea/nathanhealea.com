@@ -2,7 +2,7 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: about-page
-status: staged
+status: changes-requested
 branch: story/about-page
 worktree_path: /Users/nhealea/Personal/Development/nathanhealea/nathanhealea-com-worktrees/story-about-page
 created: 2026-10-31
@@ -116,3 +116,4 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-19 — Changes requested: re-stage: v0.5.0 was taken by product-grade-design; bump to next version
 - 2026-11-19 — Resumed to address requested changes.
 - 2026-11-19 — Staged: verification passed; version 0.4.0 → 0.5.0; no changelog file.
+- 2026-11-19 — Changes requested: re-stage after pushing v10: bump from 0.5.0
