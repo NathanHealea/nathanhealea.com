@@ -2,13 +2,13 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: about-page
-status: in-progress
+status: staged
 branch: story/about-page
 worktree_path: /Users/nhealea/Personal/Development/nathanhealea/nathanhealea-com-worktrees/story-about-page
 created: 2026-10-31
 approved: 2026-11-18
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
+version: 0.5.0
 review_approved:     # set by `wi accept`
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
@@ -110,3 +110,5 @@ Depends on `content-collections` (`getAbout()`, about schema), `base-layout`, an
 - 2026-11-18 — Step 2: R8 checked by hand — resume: /missing.pdf fails the build naming the path; a 94,000-byte /resume.pdf renders 'Download résumé (PDF, 92 KB)'. Both edits reverted.
 - 2026-11-18 — Step 3: the theme sweep caught the initials in line-strong failing contrast; switched to muted (separate fix commit). Full verify green: typecheck, build, 82 unit, 61 e2e.
 - 2026-11-18 — Screenshots at 1440, 768, 390 in light and dark checked against the mockup; fixed education rows stopping at the 68ch measure and tightened section gaps. Full verify green.
+- 2026-11-19 — Review: fixed h1 size, ghost résumé button, résumé path containment/dir/extension checks, empty section guards; audit gaps closed with 1000/999px layout checks, dir.pdf test, aboutFacts helper and ResumeLink component tests. Second review cycle ran before the two refactors; they were verified by tests and a hand build.
+- 2026-11-19 — Staged: verification passed; version 0.4.0 → 0.5.0; no changelog file.
