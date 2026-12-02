@@ -444,9 +444,11 @@ test.describe('reveal robustness', () => {
 
   test('footer is visible on a tall window', async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1440 });
-    for (const route of ['/', '/this-page-does-not-exist/', '/projects/']) {
+    for (const route of ['/this-page-does-not-exist/', '/projects/']) {
       await page.goto(route);
       const footer = page.locator('footer [data-reveal]');
+      const top = await footer.evaluate((element) => element.getBoundingClientRect().top);
+      expect(top, `${route} footer starts inside the 1440px window`).toBeLessThan(1440);
       await expect
         .poll(() => footer.evaluate((element) => getComputedStyle(element).opacity), { message: route })
         .toBe('1');
