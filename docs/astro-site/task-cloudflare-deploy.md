@@ -86,4 +86,6 @@ Depends on `home-page`, `seo`, and `content-migration`. The Hugo site deploys fr
 
 ## Progress log
 
+- 2026-11-23 — Reviewed against design system v2: no change. Fonts are self-hosted and the theme script is inline, so nothing new is needed on the host; the e2e run on the preview URL (T2) already covers same-origin fonts, both themes and the no-JS path.
+
 - 2026-10-31 — Planned.
