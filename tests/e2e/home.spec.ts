@@ -170,7 +170,7 @@ test('home shows selected work', async ({ page }) => {
   await expect(work.getByRole('heading', { level: 2, name: homeCopy.workHeading, exact: true })).toHaveCount(1);
   const cards = work.locator('article');
   await expect(cards).toHaveCount(featured.length);
-  await expect(cards.locator('h2')).toHaveText(featured.map((project) => project.title));
+  await expect(cards.locator('h3')).toHaveText(featured.map((project) => project.title));
 
   const allProjects = work.getByRole('link', { name: homeCopy.allProjects, exact: true });
   await expect(allProjects).toHaveCount(1);
@@ -187,6 +187,33 @@ test('home shows selected work', async ({ page }) => {
 
   await page.setViewportSize({ width: 390, height: 844 });
   expect(await columns(), 'columns at 390px').toBe(1);
+});
+
+test('home heading outline nests project titles', async ({ page }) => {
+  const titles = featuredInOrder(readProjects()).map((project) => project.title);
+  expect(titles.length, 'a featured placeholder project').toBeGreaterThan(0);
+
+  await page.goto(ROUTE);
+  const outline = await page
+    .locator('main')
+    .locator('h1, h2, h3')
+    .evaluateAll((headings) =>
+      headings.map((heading) => ({ tag: heading.tagName, text: heading.textContent?.replace(/\s+/g, ' ').trim() })),
+    );
+
+  const workIndex = outline.findIndex((heading) => heading.tag === 'H2' && heading.text === homeCopy.workHeading);
+  expect(workIndex, 'the "Selected work" h2').toBeGreaterThanOrEqual(0);
+  const nextH2 = outline.findIndex((heading, index) => index > workIndex && heading.tag === 'H2');
+  const workEnd = nextH2 === -1 ? outline.length : nextH2;
+  const underWork = outline.slice(workIndex + 1, workEnd);
+  for (const title of titles) {
+    expect(underWork, title).toContainEqual({ tag: 'H3', text: title });
+  }
+
+  const workH2s = await page.locator('#work h2').allTextContents();
+  for (const title of titles) {
+    expect(workH2s.map((text) => text.trim()), title).not.toContain(title);
+  }
 });
 
 test('home shows recent experience', async ({ page }) => {
