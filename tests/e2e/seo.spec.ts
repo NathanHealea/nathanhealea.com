@@ -28,7 +28,7 @@ function readProjects(): { route: string; title: string }[] {
     });
 }
 
-// The sitemap arrives in step 3; until then the route list mirrors layout.spec.ts.
+// Built from content files, not the sitemap; T4 checks the sitemap lists these same routes.
 function expectedTitles(): Map<string, string> {
   const { name, headline } = readAbout();
   return new Map([
@@ -126,4 +126,35 @@ test('404 is noindex', async ({ page }) => {
     await page.goto(route);
     await expect(page.locator('meta[name="robots"]'), route).toHaveCount(0);
   }
+});
+
+function sitemapLocs(xml: string): string[] {
+  return [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, loc]) => loc);
+}
+
+test('sitemap and robots are emitted', async ({ request }) => {
+  const index = await request.get('/sitemap-index.xml');
+  expect(index.status(), '/sitemap-index.xml').toBe(200);
+  const childSitemaps = sitemapLocs(await index.text());
+  expect(childSitemaps.length).toBeGreaterThan(0);
+
+  const pageUrls: string[] = [];
+  for (const child of childSitemaps) {
+    expect(child.startsWith(`${SITE}/`), child).toBe(true);
+    const response = await request.get(new URL(child).pathname);
+    expect(response.status(), child).toBe(200);
+    pageUrls.push(...sitemapLocs(await response.text()));
+  }
+
+  const expectedUrls = [...expectedTitles().keys()].filter((route) => route !== '/404').map((route) => `${SITE}${route}`);
+  expect([...pageUrls].sort()).toEqual([...expectedUrls].sort());
+  for (const url of pageUrls) expect(url).not.toContain('404');
+
+  const robots = await request.get('/robots.txt');
+  expect(robots.status(), '/robots.txt').toBe(200);
+  const lines = (await robots.text()).split(/\r?\n/).map((line) => line.trim());
+  expect(lines).toContain('User-agent: *');
+  expect(lines).toContain('Allow: /');
+  expect(lines.filter((line) => /^Disallow:\s*\/$/i.test(line))).toEqual([]);
+  expect(lines).toContain(`Sitemap: ${SITE}/sitemap-index.xml`);
 });
