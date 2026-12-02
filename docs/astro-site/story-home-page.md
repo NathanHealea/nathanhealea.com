@@ -2,13 +2,13 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: in-progress
+status: staged
 branch: story/home-page
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
 approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
+version: 0.7.0
 review_approved:     # set by `wi accept`
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
@@ -145,3 +145,4 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-12-01 — Step 5 blocked on R10: at 320px the top row has 280px; wordmark 154 + toggle 44 + 'Get in touch' 120 + two 16px gaps = 350px. The planned 'Contact' fallback still needs ~293px with 8px gaps. Needs a decision before step 5 can finish.
 - 2026-12-01 — Decided (2026-12-01, Nathan): below 400px the header wordmark shows only the NH mark; the name text is visually hidden (font-size 0) so the link's accessible name stays 'Nathan Healea'. Reason: at 320px neither 'Get in touch' nor 'Contact' fits beside the full wordmark and toggle in 280px. T14 kept as written.
 - 2026-12-01 — Screenshot pass at 1440, 768, 390 and 320px in light and dark: hero window, two-column work grid, sticky experience heading, about block and contact card render with tokens only; 'Sample data' visible at every width; no overflow. A single featured card fills half the row at 1440 by design (two columns). Mockup itself unavailable for side-by-side comparison.
+- 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
