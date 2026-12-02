@@ -265,6 +265,9 @@ test('home shows contact links', async ({ page }) => {
     const link = contact.getByRole('link', { name: label, exact: true });
     await expect(link, label).toHaveText(label);
     await expect(link, label).toHaveAttribute('href', url);
+    const primary = url.startsWith('mailto:');
+    await expect(link, label).toHaveClass(primary ? /\bprimary\b/ : /\bghost\b/);
+    await expect(link, label).not.toHaveClass(primary ? /\bghost\b/ : /\bprimary\b/);
   }
 });
 
