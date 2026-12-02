@@ -133,6 +133,9 @@ test('hero window says sample data at every width', async ({ page }) => {
     const sampleWindow = hero(page).locator('.window');
     await expect(sampleWindow, `${width}px`).toHaveCount(1);
     await expect(sampleWindow.getByText(homeCopy.sampleData, { exact: true }), `${width}px`).toBeVisible();
+    const float = hero(page).locator('[data-float]');
+    if (width < 720) await expect(float, `${width}px float card`).toBeHidden();
+    else await expect(float, `${width}px float card`).toBeVisible();
   }
 
   const lastHeroLink = hero(page).locator('a, button').last();
