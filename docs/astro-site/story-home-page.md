@@ -2,13 +2,13 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: in-progress
+status: staged
 branch: story/home-page
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
 approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version: 0.7.0
+version: 0.8.0
 review_approved:     # set by `wi accept`
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
@@ -152,3 +152,4 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-12-01 — Resumed to address requested changes.
 - 2026-12-01 — Review changes requested by Nathan on 2026-12-01, added as steps 6 and 7: (6) wordmark accessible name must contain the visible text at every width, WCAG 2.5.3; (7) ProjectItem gets an optional heading level defaulting to h2, home #work uses h3, WCAG 1.3.1. Nathan's request authorizes changing ProjectItem despite the plan's must-not-change entry; /projects/ markup stays the same. Merged local v10 (seo release) into the branch; only conflict was the epic status table.
 - 2026-12-01 — Steps 6 and 7 done. /projects/ body markup is byte-identical before and after (only ProjectItem's scoped CSS gained h3 selectors); the unit test pins the default render.
+- 2026-12-01 — Staged: verification passed; version 0.7.0 → 0.8.0; no changelog file.
