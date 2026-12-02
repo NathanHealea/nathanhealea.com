@@ -32,6 +32,18 @@ async function render(role: Role, hasDetails: boolean, body?: string): Promise<s
   });
 }
 
+async function renderVariant(
+  role: Role,
+  props: { compact?: boolean; headingLevel?: 2 | 3 },
+  body: string,
+): Promise<string> {
+  const container = await AstroContainer.create();
+  return container.renderToString(ExperienceItem, {
+    props: { role, hasDetails: true, ...props },
+    slots: { default: body },
+  });
+}
+
 function text(html: string): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -100,5 +112,24 @@ describe('ExperienceItem renders fields, current label and disclosure', () => {
 
     expect(html).not.toMatch(/<details\b/);
     expect(html).not.toMatch(/<summary\b/);
+  });
+});
+
+describe('ExperienceItem compact variant', () => {
+  it('compact variant drops details and steps heading down', async () => {
+    const body = '<p>Owned the warehouse schema migration.</p>';
+
+    const compact = await renderVariant(openRole, { compact: true, headingLevel: 3 }, body);
+    expect(compact).not.toMatch(/<details\b/);
+    expect(compact).not.toMatch(/<summary\b/);
+    expect(compact).not.toMatch(/<h2\b/);
+    const compactHeadings = [...compact.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map((match) => text(match[1]));
+    expect(compactHeadings).toEqual(['Data Engineer at Northwind Analytics']);
+
+    const standard = await renderVariant(openRole, {}, body);
+    expect(standard).not.toMatch(/<h3\b/);
+    const standardHeadings = [...standard.matchAll(/<h2\b[^>]*>([\s\S]*?)<\/h2>/g)].map((match) => text(match[1]));
+    expect(standardHeadings).toEqual(['Data Engineer at Northwind Analytics']);
+    expect(standard).toMatch(/<details\b[\s\S]*Owned the warehouse schema migration\.[\s\S]*<\/details>/);
   });
 });

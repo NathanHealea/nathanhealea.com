@@ -5,10 +5,13 @@ import { formatRange } from '../lib/content';
 interface Props {
 	role: CollectionEntry<'experience'>['data'];
 	hasDetails: boolean;
+	compact?: boolean;
+	headingLevel?: 2 | 3;
 }
 
-const { role, hasDetails } = Astro.props;
+const { role, hasDetails, compact = false, headingLevel = 2 } = Astro.props;
 const name = `${role.title} at ${role.company}`;
+const Heading = `h${headingLevel}` as const;
 ---
 
 <article class="role" data-reveal>
@@ -18,7 +21,7 @@ const name = `${role.title} at ${role.company}`;
 		{role.end === undefined && <p class="status">Current</p>}
 	</div>
 	<div class="main">
-		<h2>{role.title} <span class="company">at {role.company}</span></h2>
+		<Heading>{role.title} <span class="company">at {role.company}</span></Heading>
 		<ul class="highlights">
 			{role.highlights.map((highlight) => <li>{highlight}</li>)}
 		</ul>
@@ -32,7 +35,7 @@ const name = `${role.title} at ${role.company}`;
 			)
 		}
 		{
-			hasDetails && (
+			hasDetails && !compact && (
 				<details>
 					<summary>Details: {name}</summary>
 					<div class="body">
@@ -100,7 +103,8 @@ const name = `${role.title} at ${role.company}`;
 		background: currentColor;
 	}
 
-	h2 {
+	h2,
+	h3 {
 		font-size: 18px;
 		line-height: 1.4;
 		letter-spacing: -0.015em;
