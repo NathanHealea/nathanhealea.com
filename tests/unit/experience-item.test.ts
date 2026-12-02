@@ -132,4 +132,13 @@ describe('ExperienceItem compact variant', () => {
     expect(standardHeadings).toEqual(['Data Engineer at Northwind Analytics']);
     expect(standard).toMatch(/<details\b[\s\S]*Owned the warehouse schema migration\.[\s\S]*<\/details>/);
   });
+
+  // text() pads tags with spaces, so check the raw markup: textContent must read "Title at Company".
+  it('keeps a space between the role title and the company in both heading levels', async () => {
+    const compact = await renderVariant(openRole, { compact: true, headingLevel: 3 }, '');
+    const standard = await renderVariant(openRole, {}, '');
+
+    expect(compact).toMatch(/<h3\b[^>]*>\s*Data Engineer\s+<span\b/);
+    expect(standard).toMatch(/<h2\b[^>]*>\s*Data Engineer\s+<span\b/);
+  });
 });

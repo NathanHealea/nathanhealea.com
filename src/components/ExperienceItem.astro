@@ -11,7 +11,6 @@ interface Props {
 
 const { role, hasDetails, compact = false, headingLevel = 2 } = Astro.props;
 const name = `${role.title} at ${role.company}`;
-const Heading = `h${headingLevel}` as const;
 ---
 
 <article class="role" data-reveal>
@@ -21,7 +20,17 @@ const Heading = `h${headingLevel}` as const;
 		{role.end === undefined && <p class="status">Current</p>}
 	</div>
 	<div class="main">
-		<Heading>{role.title} <span class="company">at {role.company}</span></Heading>
+		{
+			headingLevel === 3 ? (
+				<h3>
+					{role.title} <span class="company">at {role.company}</span>
+				</h3>
+			) : (
+				<h2>
+					{role.title} <span class="company">at {role.company}</span>
+				</h2>
+			)
+		}
 		<ul class="highlights">
 			{role.highlights.map((highlight) => <li>{highlight}</li>)}
 		</ul>
