@@ -2,13 +2,13 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: seo
-status: in-progress
+status: staged
 branch: story/seo
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-seo
 created: 2026-10-31
 approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
+version: 0.7.0
 review_approved:     # set by `wi accept`
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
@@ -103,3 +103,4 @@ Depends on `base-layout` (the `title` / `description` prop contract) and reads i
 - 2026-12-01 — Started implementation on branch story/seo at 5a7d833.
 - 2026-12-01 — Steps 1-2 done. Step 2 route list comes from the content files, not the sitemap, because the sitemap lands in step 3; T4 checks the sitemap lists the same routes. Updated the home and 404 title assertions in layout.spec.ts to the R1 format.
 - 2026-12-01 — Steps 1-4 done. Share image rendered from design/og-default.html with the placeholder about entry: NH mark top left, name in Geist 600 ink, 96px accent rule, headline in muted, on #fbfbfa. Nathan to confirm the layout from public/og-default.png; re-render in content-migration.
+- 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
