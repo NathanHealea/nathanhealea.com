@@ -303,6 +303,52 @@ test.describe('at 320px', () => {
   });
 });
 
+test('header offers get in touch', async ({ page }) => {
+  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const social = parseFrontmatter(aboutSource).frontmatter.social as { label: string; url: string }[];
+  expect(social.length).toBeGreaterThan(0);
+
+  const toggle = page.locator('header button[data-theme-toggle]');
+  const button = page.locator('header').getByRole('link', { name: 'Get in touch', exact: true });
+
+  for (const route of EVERY_ROUTE) {
+    await page.goto(route);
+    await expect(button, route).toHaveCount(1);
+    await expect(button, route).toHaveAttribute('href', '/#contact');
+    await expect(toggle, route).toBeVisible();
+    await toggle.focus();
+    await page.keyboard.press('Tab');
+    await expect(button, route).toBeFocused();
+  }
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const route of ['/', '/experience/']) {
+    await page.goto(route);
+    const wordmark = await page.getByRole('link', { name: 'Nathan Healea', exact: true }).boundingBox();
+    const toggleBox = await toggle.boundingBox();
+    const buttonBox = await button.boundingBox();
+    expect(wordmark, route).not.toBeNull();
+    expect(toggleBox, route).not.toBeNull();
+    expect(buttonBox, route).not.toBeNull();
+    for (const box of [toggleBox!, buttonBox!]) {
+      expect(box.y, route).toBeLessThan(wordmark!.y + wordmark!.height);
+      expect(box.y + box.height, route).toBeGreaterThan(wordmark!.y);
+    }
+    expect(buttonBox!.x + buttonBox!.width, route).toBeLessThanOrEqual(320);
+
+    const nav = page.locator('nav[aria-label="Primary"]');
+    for (const name of ['Experience', 'Projects', 'About']) {
+      await expect(nav.getByRole('link', { name, exact: true }), `${route} ${name}`).toBeInViewport({ ratio: 1 });
+    }
+
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth, route).toBeLessThanOrEqual(clientWidth);
+  }
+});
+
 test('footer social links have names', async ({ page }) => {
   const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
   const social = parseFrontmatter(aboutSource).frontmatter.social as { label: string; url: string }[];

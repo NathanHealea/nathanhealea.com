@@ -1,5 +1,9 @@
 ---
+import { getAbout, getFeaturedProjects } from '../lib/collections';
+import { homeCopy, homeSections } from '../lib/home';
 import Nav from './Nav.astro';
+
+const { showContact } = homeSections(await getFeaturedProjects(), (await getAbout()).data.social);
 ---
 
 <header class="site-header">
@@ -24,6 +28,13 @@ import Nav from './Nav.astro';
 					stroke-linecap="round"></path>
 			</svg>
 		</button>
+		{
+			showContact && (
+				<a class="contact" href="/#contact">
+					{homeCopy.getInTouch}
+				</a>
+			)
+		}
 	</div>
 </header>
 
@@ -98,6 +109,25 @@ import Nav from './Nav.astro';
 		border-color: var(--color-line-strong);
 	}
 
+	.contact {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--spacing-tap);
+		padding: 0 16px;
+		border-radius: var(--radius-sm);
+		background: var(--color-ink);
+		color: var(--color-bg);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		white-space: nowrap;
+		text-decoration: none;
+		transition: background-color 0.15s ease;
+	}
+
+	.contact:hover {
+		background: var(--color-ink-2);
+	}
+
 	.sun {
 		display: none;
 	}
@@ -117,6 +147,14 @@ import Nav from './Nav.astro';
 
 		:global(:root:not([data-theme='light'])) .moon {
 			display: none;
+		}
+	}
+
+	@media (max-width: 400px) {
+		.wordmark {
+			gap: 0;
+			min-width: var(--spacing-tap);
+			font-size: 0;
 		}
 	}
 
