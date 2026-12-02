@@ -2,7 +2,7 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: changes-requested
+status: in-progress
 branch: story/home-page
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
@@ -119,6 +119,8 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 3. [x] Build the sample-data interface window — touches `src/components/SampleWindow.astro`, `tests/unit/sample-window.test.ts` — tests T6
 4. [x] Build the home page sections — touches `src/pages/index.astro`, `tests/e2e/home.spec.ts`, `tests/e2e/smoke.spec.ts` — tests T8, T9, T10, T11, T12, T13, T15, T16
 5. [x] Add the header "Get in touch" button — touches `src/components/Header.astro`, `tests/e2e/layout.spec.ts` — tests T14
+6. [x] Make the wordmark's accessible name contain its visible text at every width (WCAG 2.5.3) — touches `src/components/Header.astro`, `tests/e2e/layout.spec.ts` — review request
+7. [x] Add an optional heading level to `ProjectItem` and use h3 in `#work` (WCAG 1.3.1) — touches `src/components/ProjectItem.astro`, `src/pages/index.astro`, `tests/unit/project-item.test.ts`, `tests/e2e/home.spec.ts` — review request
 
 **Must not change:** `ExperienceItem` default rendering on `/experience/` (`h2`, details disclosure); `ProjectItem` markup; the content schemas in `src/content.config.ts`; the primary nav items; tokens in `src/styles/tokens.css` (new styles use existing tokens only, which `tokens.test.ts` enforces).
 
@@ -147,3 +149,6 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-12-01 — Screenshot pass at 1440, 768, 390 and 320px in light and dark: hero window, two-column work grid, sticky experience heading, about block and contact card render with tokens only; 'Sample data' visible at every width; no overflow. A single featured card fills half the row at 1440 by design (two columns). Mockup itself unavailable for side-by-side comparison.
 - 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
 - 2026-12-01 — Changes requested: fix label-in-name on narrow wordmark and heading level of project titles under Selected work
+- 2026-12-01 — Resumed to address requested changes.
+- 2026-12-01 — Review changes requested by Nathan on 2026-12-01, added as steps 6 and 7: (6) wordmark accessible name must contain the visible text at every width, WCAG 2.5.3; (7) ProjectItem gets an optional heading level defaulting to h2, home #work uses h3, WCAG 1.3.1. Nathan's request authorizes changing ProjectItem despite the plan's must-not-change entry; /projects/ markup stays the same. Merged local v10 (seo release) into the branch; only conflict was the epic status table.
+- 2026-12-01 — Steps 6 and 7 done. /projects/ body markup is byte-identical before and after (only ProjectItem's scoped CSS gained h3 selectors); the unit test pins the default render.
