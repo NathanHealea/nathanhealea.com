@@ -11,7 +11,7 @@ const { Content } = await render(entry);
 const facts = aboutFacts(about.location, about.education);
 ---
 
-<BaseLayout title="About | Nathan Healea" description={`About ${about.name}: ${about.headline}.`}>
+<BaseLayout title="About" description={`About ${about.name}: ${about.headline}, based in ${about.location}.`}>
 	<div class="about">
 		<div class="portrait" data-reveal>
 			<span class="initials" aria-hidden="true">{initials(about.name)}</span>

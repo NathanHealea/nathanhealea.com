@@ -392,12 +392,15 @@ test('every keyboard stop shows a focus ring with 3:1 contrast', async ({ page }
 });
 
 test('layout renders the page title and description', async ({ page }) => {
+  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const { name, headline } = parseFrontmatter(aboutSource).frontmatter as { name: string; headline: string };
+
   await page.goto('/');
-  await expect(page).toHaveTitle('Nathan Healea');
+  await expect(page).toHaveTitle(`${name} | ${headline}`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
 
   await page.goto('/404');
-  await expect(page).toHaveTitle('Page not found | Nathan Healea');
+  await expect(page).toHaveTitle(`Page not found | ${name}`);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S/);
 });
 
