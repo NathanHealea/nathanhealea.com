@@ -2,11 +2,11 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: seo
-status: planned      # planned | in-progress | changes-requested | staged | released
+status: in-progress
 branch: story/seo
-worktree_path:       # set by `wi start`
+worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-seo
 created: 2026-10-31
-approved:            # set by `wi approve`
+approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
 version:             # set by `wi stage`
 review_approved:     # set by `wi accept`
@@ -99,3 +99,5 @@ Depends on `base-layout` (the `title` / `description` prop contract) and reads i
 
 - 2026-10-31 — Planned.
 - 2026-11-23 — Revised for design system v2: share image spec and render step (R8, T8), `mailto:` out of `sameAs` (T7), title helper test (T9), JSON-LD moved into `Seo.astro` so `index.astro` is left to `home-page`; share image and title format moved from open to proposed.
+- 2026-12-01 — Plan approved.
+- 2026-12-01 — Started implementation on branch story/seo at 5a7d833.
