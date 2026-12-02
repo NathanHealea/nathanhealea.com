@@ -235,9 +235,54 @@ test('header stays in view', async ({ page }) => {
   const box = await header.boundingBox();
   expect(box).not.toBeNull();
   expect(Math.round(box!.y)).toBe(0);
-  await expect(header.getByRole('link', { name: 'Nathan Healea', exact: true })).toBeInViewport();
+  await expect(header.getByRole('link', { name: 'NH Nathan Healea', exact: true })).toBeInViewport();
   await expect(header.locator('nav[aria-label="Primary"]')).toBeInViewport();
   await expect(header.locator('button[data-theme-toggle]')).toBeInViewport();
+});
+
+test('wordmark name contains its visible text', async ({ page }) => {
+  const expectedVisible: Record<number, string[]> = { 320: ['NH'], 1440: ['NH', 'Nathan Healea'] };
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
+    const wordmark = page.locator('header a.wordmark[href="/"]');
+    await expect(wordmark).toHaveCount(1);
+
+    // A text node counts as visible only if its glyph box survives every clipping ancestor;
+    // this excludes both font-size: 0 and the 1px clipped visually-hidden pattern.
+    const visible = await wordmark.evaluate((link) => {
+      const strings: string[] = [];
+      const walker = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+        const text = node.textContent!.trim();
+        if (!text) continue;
+        const range = document.createRange();
+        range.selectNodeContents(node);
+        let { left, top, right, bottom } = range.getBoundingClientRect();
+        let hidden = false;
+        for (let el = node.parentElement; el && el !== link.parentElement; el = el.parentElement) {
+          const style = getComputedStyle(el);
+          if (style.visibility === 'hidden' || style.display === 'none') hidden = true;
+          if (style.clip !== 'auto' || style.clipPath !== 'none') hidden = true;
+          if (style.overflow !== 'visible') {
+            const box = el.getBoundingClientRect();
+            left = Math.max(left, box.left);
+            top = Math.max(top, box.top);
+            right = Math.min(right, box.right);
+            bottom = Math.min(bottom, box.bottom);
+          }
+        }
+        if (!hidden && right - left > 1 && bottom - top > 1) strings.push(text);
+      }
+      return strings;
+    });
+
+    expect(visible, `${width}px`).toEqual(expectedVisible[width]);
+    await expect(wordmark, `${width}px`).toHaveAccessibleName(/^NH\b/);
+    for (const text of [...visible, 'Nathan Healea']) {
+      await expect(wordmark, `${width}px`).toHaveAccessibleName(new RegExp(text));
+    }
+  }
 });
 
 test('no horizontal scroll at 320px and 1920px', async ({ page }) => {
@@ -279,7 +324,7 @@ test.describe('at 320px', () => {
 
       await page.keyboard.press('Tab');
       await expect(page.getByRole('link', { name: 'Skip to main content' }), route).toBeFocused();
-      const tabOrder = [page.getByRole('link', { name: 'Nathan Healea', exact: true }), ...navLinks, toggle];
+      const tabOrder = [page.getByRole('link', { name: 'NH Nathan Healea', exact: true }), ...navLinks, toggle];
       for (const link of tabOrder) {
         await page.keyboard.press('Tab');
         await expect(link, route).toBeFocused();
@@ -290,7 +335,7 @@ test.describe('at 320px', () => {
   test('narrow nav sits on one row under the wordmark', async ({ page }) => {
     for (const route of LAYOUT_ROUTES) {
       await page.goto(route);
-      const wordmark = await page.getByRole('link', { name: 'Nathan Healea', exact: true }).boundingBox();
+      const wordmark = await page.getByRole('link', { name: 'NH Nathan Healea', exact: true }).boundingBox();
       const links = await Promise.all(
         ['Experience', 'Projects', 'About'].map((name) =>
           page.locator('nav[aria-label="Primary"]').getByRole('link', { name, exact: true }).boundingBox(),
@@ -301,6 +346,52 @@ test.describe('at 320px', () => {
       expect(tops[0], route).toBeGreaterThanOrEqual(Math.floor(wordmark!.y + wordmark!.height));
     }
   });
+});
+
+test('header offers get in touch', async ({ page }) => {
+  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const social = parseFrontmatter(aboutSource).frontmatter.social as { label: string; url: string }[];
+  expect(social.length).toBeGreaterThan(0);
+
+  const toggle = page.locator('header button[data-theme-toggle]');
+  const button = page.locator('header').getByRole('link', { name: 'Get in touch', exact: true });
+
+  for (const route of EVERY_ROUTE) {
+    await page.goto(route);
+    await expect(button, route).toHaveCount(1);
+    await expect(button, route).toHaveAttribute('href', '/#contact');
+    await expect(toggle, route).toBeVisible();
+    await toggle.focus();
+    await page.keyboard.press('Tab');
+    await expect(button, route).toBeFocused();
+  }
+
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const route of ['/', '/experience/']) {
+    await page.goto(route);
+    const wordmark = await page.getByRole('link', { name: 'NH Nathan Healea', exact: true }).boundingBox();
+    const toggleBox = await toggle.boundingBox();
+    const buttonBox = await button.boundingBox();
+    expect(wordmark, route).not.toBeNull();
+    expect(toggleBox, route).not.toBeNull();
+    expect(buttonBox, route).not.toBeNull();
+    for (const box of [toggleBox!, buttonBox!]) {
+      expect(box.y, route).toBeLessThan(wordmark!.y + wordmark!.height);
+      expect(box.y + box.height, route).toBeGreaterThan(wordmark!.y);
+    }
+    expect(buttonBox!.x + buttonBox!.width, route).toBeLessThanOrEqual(320);
+
+    const nav = page.locator('nav[aria-label="Primary"]');
+    for (const name of ['Experience', 'Projects', 'About']) {
+      await expect(nav.getByRole('link', { name, exact: true }), `${route} ${name}`).toBeInViewport({ ratio: 1 });
+    }
+
+    const { scrollWidth, clientWidth } = await page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+    expect(scrollWidth, route).toBeLessThanOrEqual(clientWidth);
+  }
 });
 
 test('footer social links have names', async ({ page }) => {
@@ -447,9 +538,11 @@ test.describe('reveal robustness', () => {
 
   test('footer is visible on a tall window', async ({ page }) => {
     await page.setViewportSize({ width: 2560, height: 1440 });
-    for (const route of ['/', '/this-page-does-not-exist/', '/projects/']) {
+    for (const route of ['/this-page-does-not-exist/', '/projects/']) {
       await page.goto(route);
       const footer = page.locator('footer [data-reveal]');
+      const top = await footer.evaluate((element) => element.getBoundingClientRect().top);
+      expect(top, `${route} footer starts inside the 1440px window`).toBeLessThan(1440);
       await expect
         .poll(() => footer.evaluate((element) => getComputedStyle(element).opacity), { message: route })
         .toBe('1');

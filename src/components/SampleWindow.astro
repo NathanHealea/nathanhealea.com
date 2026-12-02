@@ -1,0 +1,296 @@
+---
+import { homeCopy } from '../lib/home';
+
+const rows = [
+	{ page: '/', issues: 0, status: 'ok', label: 'Passing' },
+	{ page: '/pricing/', issues: 2, status: 'warn', label: 'Review' },
+	{ page: '/docs/start/', issues: 0, status: 'ok', label: 'Passing' },
+	{ page: '/account/', issues: 5, status: 'bad', label: 'Failing' },
+	{ page: '/contact/', issues: 0, status: 'ok', label: 'Passing' },
+] as const;
+
+const totals = [
+	{ term: 'Pages', value: '48' },
+	{ term: 'Open issues', value: '7' },
+	{ term: 'Passing', value: '46' },
+];
+---
+
+<div class="stage">
+	<div class="window">
+		<div class="bar">
+			<span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
+			<span class="path">audit / sample-site / pages</span>
+			<span class="sample">{homeCopy.sampleData}</span>
+		</div>
+		<div class="body">
+			<ul class="side" aria-hidden="true">
+				<li class="active">Pages</li>
+				<li>Rules</li>
+				<li>History</li>
+			</ul>
+			<div class="content">
+				<dl class="totals">
+					{
+						totals.map((item) => (
+							<div>
+								<dt>{item.term}</dt>
+								<dd>{item.value}</dd>
+							</div>
+						))
+					}
+				</dl>
+				<table>
+					<caption>Accessibility checks by page</caption>
+					<thead>
+						<tr>
+							<th scope="col">Page</th>
+							<th scope="col">Issues</th>
+							<th scope="col">Status</th>
+						</tr>
+					</thead>
+					<tbody>
+						{
+							rows.map((row) => (
+								<tr>
+									<td class="page">{row.page}</td>
+									<td class="num">{row.issues}</td>
+									<td>
+										<span class={`chip ${row.status}`}>{row.label}</span>
+									</td>
+								</tr>
+							))
+						}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+	<div class="float" data-float aria-hidden="true">
+		<p class="float-title">ci / a11y-check</p>
+		<p>48 pages scanned</p>
+		<p>2 warnings, 5 errors</p>
+		<p class="float-fail">exit 1</p>
+	</div>
+</div>
+
+<style>
+	.stage {
+		position: relative;
+	}
+
+	.window {
+		overflow: hidden;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-md);
+		background: var(--color-raised);
+		box-shadow: var(--shadow-window);
+		font-size: var(--text-caption);
+	}
+
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		padding: 10px 14px;
+		border-bottom: 1px solid var(--color-line);
+		background: var(--color-surface);
+	}
+
+	.dots {
+		display: flex;
+		gap: 6px;
+	}
+
+	.dots span {
+		width: 10px;
+		height: 10px;
+		border-radius: 50%;
+		background: var(--color-line-strong);
+	}
+
+	.path {
+		min-width: 0;
+		overflow: hidden;
+		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: 12px;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.sample {
+		flex-shrink: 0;
+		margin-left: auto;
+		padding: 2px 8px;
+		border-radius: var(--radius-full);
+		background: var(--color-raised);
+		color: var(--color-muted);
+		font-size: 12px;
+		font-weight: 500;
+	}
+
+	.body {
+		display: flex;
+	}
+
+	.side {
+		display: none;
+	}
+
+	.content {
+		flex: 1;
+		min-width: 0;
+		padding: 16px;
+	}
+
+	.totals {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 8px;
+	}
+
+	.totals div {
+		padding: 10px 12px;
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-sm);
+	}
+
+	.totals dt {
+		color: var(--color-muted);
+		font-size: 12px;
+	}
+
+	.totals dd {
+		color: var(--color-ink);
+		font-size: var(--text-ui);
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+	}
+
+	table {
+		width: 100%;
+		margin-top: 16px;
+		border-collapse: collapse;
+	}
+
+	caption {
+		padding-bottom: 8px;
+		color: var(--color-ink);
+		font-weight: 600;
+		text-align: left;
+	}
+
+	th {
+		padding: 6px 8px 6px 0;
+		border-bottom: 1px solid var(--color-line);
+		color: var(--color-muted);
+		font-weight: 500;
+		text-align: left;
+	}
+
+	td {
+		padding: 8px 8px 8px 0;
+		border-bottom: 1px solid var(--color-line);
+		color: var(--color-ink-2);
+	}
+
+	tr:last-child td {
+		border-bottom: 0;
+	}
+
+	.page {
+		font-family: var(--font-mono);
+		font-size: 12px;
+		overflow-wrap: anywhere;
+	}
+
+	.num {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.chip {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		padding: 2px 8px;
+		border-radius: var(--radius-full);
+		font-size: 12px;
+		font-weight: 500;
+		white-space: nowrap;
+	}
+
+	.chip::before {
+		content: '';
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: currentColor;
+	}
+
+	.ok {
+		background: var(--color-ok-soft);
+		color: var(--color-ok);
+	}
+
+	.warn {
+		background: var(--color-warn-soft);
+		color: var(--color-warn);
+	}
+
+	.bad {
+		background: var(--color-bad-soft);
+		color: var(--color-bad);
+	}
+
+	.float {
+		display: none;
+	}
+
+	@media (min-width: 720px) {
+		.side {
+			display: block;
+			flex: 0 0 140px;
+			padding: 16px 12px;
+			border-right: 1px solid var(--color-line);
+			color: var(--color-muted);
+			list-style: none;
+		}
+
+		.side li {
+			padding: 6px 8px;
+			border-radius: var(--radius-sm);
+		}
+
+		.side .active {
+			background: var(--color-surface);
+			color: var(--color-ink);
+			font-weight: 500;
+		}
+
+		.float {
+			display: block;
+			position: absolute;
+			bottom: -28px;
+			left: -16px;
+			padding: 12px 14px;
+			border: 1px solid var(--color-line);
+			border-radius: var(--radius-md);
+			background: var(--color-raised);
+			box-shadow: var(--shadow-window);
+			color: var(--color-ink-2);
+			font-family: var(--font-mono);
+			font-size: 12px;
+			line-height: 1.5;
+		}
+
+		.float-title {
+			margin-bottom: 4px;
+			color: var(--color-muted);
+		}
+
+		.float-fail {
+			color: var(--color-bad);
+		}
+	}
+</style>

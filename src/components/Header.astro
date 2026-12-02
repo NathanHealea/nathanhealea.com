@@ -1,10 +1,14 @@
 ---
+import { getAbout, getFeaturedProjects } from '../lib/collections';
+import { homeCopy, homeSections } from '../lib/home';
 import Nav from './Nav.astro';
+
+const { showContact } = homeSections(await getFeaturedProjects(), (await getAbout()).data.social);
 ---
 
 <header class="site-header">
 	<div class="inner">
-		<a class="wordmark" href="/"><span class="mark" aria-hidden="true">NH</span>Nathan Healea</a>
+		<a class="wordmark" href="/"><span class="mark">NH</span> <span class="name">Nathan Healea</span></a>
 		<Nav />
 		<button class="theme-toggle" type="button" data-theme-toggle hidden>
 			<svg class="moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -24,6 +28,13 @@ import Nav from './Nav.astro';
 					stroke-linecap="round"></path>
 			</svg>
 		</button>
+		{
+			showContact && (
+				<a class="contact" href="/#contact">
+					{homeCopy.getInTouch}
+				</a>
+			)
+		}
 	</div>
 </header>
 
@@ -98,6 +109,25 @@ import Nav from './Nav.astro';
 		border-color: var(--color-line-strong);
 	}
 
+	.contact {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--spacing-tap);
+		padding: 0 16px;
+		border-radius: var(--radius-sm);
+		background: var(--color-ink);
+		color: var(--color-bg);
+		font-size: var(--text-ui);
+		font-weight: 500;
+		white-space: nowrap;
+		text-decoration: none;
+		transition: background-color 0.15s ease;
+	}
+
+	.contact:hover {
+		background: var(--color-ink-2);
+	}
+
 	.sun {
 		display: none;
 	}
@@ -117,6 +147,21 @@ import Nav from './Nav.astro';
 
 		:global(:root:not([data-theme='light'])) .moon {
 			display: none;
+		}
+	}
+
+	@media (max-width: 400px) {
+		.wordmark {
+			min-width: var(--spacing-tap);
+		}
+
+		.name {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 
