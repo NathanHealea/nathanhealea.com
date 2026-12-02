@@ -2,7 +2,7 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: staged
+status: released
 branch: story/home-page
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
@@ -11,7 +11,7 @@ commit_type:         # optional override for the release subject type (default: 
 version: 0.8.0
 review_approved: 2026-12-01
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.8.0
 ---
 
 # Home page
@@ -154,3 +154,4 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-12-01 — Steps 6 and 7 done. /projects/ body markup is byte-identical before and after (only ProjectItem's scoped CSS gained h3 selectors); the unit test pins the default render.
 - 2026-12-01 — Staged: verification passed; version 0.7.0 → 0.8.0; no changelog file.
 - 2026-12-01 — Review approved.
+- 2026-12-01 — Released 0.8.0 as v0.8.0.
