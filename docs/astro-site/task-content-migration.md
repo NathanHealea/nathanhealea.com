@@ -2,11 +2,11 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: planned      # planned | in-progress | changes-requested | staged | released
+status: in-progress
 branch: task/content-migration
-worktree_path:       # set by `wi start`
+worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
-approved:            # set by `wi approve`
+approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
 version:             # set by `wi stage`
 review_approved:     # set by `wi accept`
@@ -22,7 +22,7 @@ Replace the placeholder entries with Nathan's real experience, projects, and abo
 
 ## Context
 
-Depends on `content-collections`. **Blocked:** the source files have not been supplied. The Hugo site on `main` has `data/experience.yaml`, `data/projects.yaml`, and identity in `hugo.toml`; whether those are a source, a cross-check, or ignored is an open question. This task adds no code beyond one integrity test, only content files and a résumé PDF.
+Depends on `content-collections`. **Source (decided 2026-12-01):** the Hugo site on `main` is the source: `data/experience.yaml` (10 roles), `data/projects.yaml` (3 projects), and identity in `hugo.toml` `[params]`. Every statement traces to one of those three files or to Nathan's approval of this plan. No résumé PDF exists in the source, so none ships. This task adds no code beyond one integrity test, only content files.
 
 **Design (revised 2026-11-23 for design system v2).** Copy now has to read well in specific slots and follow `design/VOICE.md`. Where each field lands:
 
@@ -90,27 +90,43 @@ There is still no portrait field, so the portrait slot shows initials (see Out o
 ## Implementation plan
 
 1. [ ] Add the content-integrity test with the voice check — touches `tests/unit/content-integrity.test.ts` — tests T2, T6
-2. [ ] Enter the about entry and résumé from source files — touches `src/content/about/about.md`, `public/resume.pdf` — tests T5
+2. [ ] Enter the about entry from `hugo.toml` — touches `src/content/about/about.md` — tests T1, T6
 3. [ ] Enter experience entries from source files — touches `src/content/experience/*.md` — tests T1
 4. [ ] Enter project entries from source files — touches `src/content/projects/*.md` — tests T1
-5. [ ] Delete placeholders and record the source mapping — touches `src/content/**/placeholder-*.md`, `public/resume-placeholder.pdf` — tests T2, T3, T4
+5. [ ] Delete placeholders and record the source mapping — touches `src/content/**/placeholder-*.md` — tests T2, T3, T4
 6. [ ] Re-render the share image and screenshot the real copy in place — touches `public/og-default.png` — tests T7
 
 **Must not change:** Schemas, components, and pages.
 
 **High-risk steps:** None. (Content handling is sensitive under R4 but reversible.)
 
+## Source mapping (proposed 2026-12-01; approving this plan approves it)
+
+- **about** from `hugo.toml` `[params]`: `name` = `author` ("Nathan Healea"); `headline` = `headline` ("Full-Stack Software Engineer"); `tagline` = `tagline`; `location` = `location` ("Eugene, OR"); body = `heroSubtitle` with its first letter capitalized.
+- **social** from `hugo.toml`: GitHub (`github`), LinkedIn (`linkedin`), Email (`mailto:contact@nathanhealea.com`). The address is already public on the live Hugo site, so publishing it adds no exposure (R8).
+- **skills** grouped from the union of the `tech` lists in `data/experience.yaml` and `data/projects.yaml`: Languages, Frameworks, Cloud and data, Tools. Only the grouping is new; every item traces to a `tech` list.
+- **education**: none in the source, so `education: []` and the About page omits the section. Nathan can supply it later.
+- **resume**: none in the source, so the field is left out and R5 does not apply.
+- **experience**: one file per role, all 10. `start`/`end` converted from "Mon YYYY" to `YYYY-MM`; the current role has no `end`. Highlights and tech copied verbatim, except the three em-dash fixes below.
+- **projects**: all 3. `featured` as in the source (grimify, grimdark), which fills the two-column grid. `order` follows source order. `description` verbatim; no body, because the source has no write-up and R3 forbids inventing one.
+
+**VOICE fixes (R7).** Three highlights contain an em dash. Proposed, wording otherwise unchanged:
+- UO: "…retention policies — auditing data…" → "…retention policies: auditing data…"
+- Maps: "…legacy React components — applying the DRY principle…" → "…legacy React components: applying the DRY principle…"
+- American Express: "…six — feature work…" → "…six: feature work…"
+
+No banned words found in the source.
+
 ## Risks and open questions
 
-- **Blocker — source files.** Nathan to supply the path(s): résumé, LinkedIn export, notes.
-- **Open — Hugo data.** Use `main`'s `data/*.yaml` as a source, as a cross-check against the new files, or not at all?
-- **Open — which projects.** Hugo lists several projects. Are all of them on the new site, and which are featured?
-- **Open — featured projects.** Home shows featured projects in two columns, so an even count (2 or 4) fills the grid. Nathan picks.
-- **Open — public email.** Publishing an address in a `mailto:` link invites spam. Options: a forwarding alias, or no email and the contact card lists profiles only (R8).
-- **Risk — voice check vs. real copy.** Résumé text often uses em dashes and banned words ("leverage", "robust"). T6 fails on them by design; the fix is Nathan's call, not the agent's.
-- **Risk — step size.** If there are many roles or projects, steps 3 and 4 exceed five files. That is acceptable for content-only steps; split per employer if review is easier.
+- **Risk — stale copy.** `heroSubtitle` says "eleven years shipping", but the first role starts Mar 2014, which makes it twelve. It ships verbatim unless Nathan changes it at review.
+- **Risk — headline vs. current role.** The headline is "Full-Stack Software Engineer"; the current title is Analyst Programmer II at the University of Oregon. Shipped as sourced.
+- **Risk — step size.** Step 3 adds 10 files. Acceptable for a content-only step.
 
 ## Progress log
 
 - 2026-10-31 — Planned.
 - 2026-11-23 — Revised for design system v2 and the new home page: field-to-slot guidance, VOICE mechanics check (R7, T6), `mailto:` contact entry (R8), share image re-render (R9, step 6); portrait photo moved to Out of scope.
+- 2026-12-01 — Nathan chose the Hugo data on `main` as the source. Plan revised with the source mapping, VOICE fixes, and no résumé.
+- 2026-12-01 — Plan approved.
+- 2026-12-01 — Started implementation on branch task/content-migration at 75183ed.
