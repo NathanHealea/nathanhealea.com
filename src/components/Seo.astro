@@ -1,0 +1,38 @@
+---
+import { getAbout } from '../lib/collections';
+import { buildDescription, buildPerson, buildTitle } from '../lib/seo';
+
+interface Props {
+	title: string;
+	description: string;
+	noindex?: boolean;
+}
+
+const { title, description: rawDescription, noindex = false } = Astro.props;
+
+if (!Astro.site) throw new Error('Seo.astro needs `site` set in astro.config.mjs to build absolute URLs.');
+
+const about = (await getAbout()).data;
+const isHome = Astro.url.pathname === '/';
+const pageTitle = isHome ? buildTitle(about) : buildTitle(about, title);
+const description = buildDescription(rawDescription);
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const canonical = new URL(path, Astro.site).href;
+const image = new URL('/og-default.png', Astro.site).href;
+const imageAlt = `${about.name}, ${about.headline}`;
+// Escaping < keeps a "</script>" inside about content from closing the block early.
+const person = isHome ? JSON.stringify(buildPerson(about, canonical)).replaceAll('<', '\\u003c') : undefined;
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{noindex && <meta name="robots" content="noindex" />}
+<link rel="canonical" href={canonical} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:type" content="website" />
+<meta property="og:image" content={image} />
+<meta property="og:image:alt" content={imageAlt} />
+<meta name="twitter:card" content="summary_large_image" />
+{person && <script type="application/ld+json" set:html={person} />}
