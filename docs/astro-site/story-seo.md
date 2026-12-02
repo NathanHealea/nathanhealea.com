@@ -2,16 +2,16 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: seo
-status: planned      # planned | in-progress | changes-requested | staged | released
+status: released
 branch: story/seo
-worktree_path:       # set by `wi start`
+worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-seo
 created: 2026-10-31
-approved:            # set by `wi approve`
+approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
-review_approved:     # set by `wi accept`
+version: 0.7.0
+review_approved: 2026-12-01
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.7.0
 ---
 
 # SEO metadata, sitemap, and structured data
@@ -78,10 +78,10 @@ Depends on `base-layout` (the `title` / `description` prop contract) and reads i
 
 ## Implementation plan
 
-1. [ ] Write `buildTitle`, `buildDescription` and `buildPerson` helpers — touches `src/lib/seo.ts`, `tests/unit/seo.test.ts` — tests T2, T7, T9
-2. [ ] Build `Seo.astro` with the Person JSON-LD on `/`, wire it into `BaseLayout`, and pass page-specific props from every page except `index.astro` — touches `src/components/Seo.astro`, `src/layouts/BaseLayout.astro`, `src/pages/**/*.astro`, `tests/e2e/seo.spec.ts` — tests T1, T3, T5, T6
-3. [ ] Add the sitemap integration and `robots.txt` — touches `astro.config.mjs`, `package.json`, `package-lock.json`, `public/robots.txt` — tests T4
-4. [ ] Build the share image source and render it — touches `design/og-default.html`, `scripts/render-og.mjs`, `public/og-default.png`, `tests/unit/og-image.test.ts` — tests T8
+1. [x] Write `buildTitle`, `buildDescription` and `buildPerson` helpers — touches `src/lib/seo.ts`, `tests/unit/seo.test.ts` — tests T2, T7, T9
+2. [x] Build `Seo.astro` with the Person JSON-LD on `/`, wire it into `BaseLayout`, and pass page-specific props from every page except `index.astro` — touches `src/components/Seo.astro`, `src/layouts/BaseLayout.astro`, `src/pages/**/*.astro`, `tests/e2e/seo.spec.ts` — tests T1, T3, T5, T6
+3. [x] Add the sitemap integration and `robots.txt` — touches `astro.config.mjs`, `package.json`, `package-lock.json`, `public/robots.txt` — tests T4
+4. [x] Build the share image source and render it — touches `design/og-default.html`, `scripts/render-og.mjs`, `public/og-default.png`, `tests/unit/og-image.test.ts` — tests T8
 
 **Must not change:** `BaseLayout` prop names `title` and `description`.
 
@@ -99,3 +99,10 @@ Depends on `base-layout` (the `title` / `description` prop contract) and reads i
 
 - 2026-10-31 — Planned.
 - 2026-11-23 — Revised for design system v2: share image spec and render step (R8, T8), `mailto:` out of `sameAs` (T7), title helper test (T9), JSON-LD moved into `Seo.astro` so `index.astro` is left to `home-page`; share image and title format moved from open to proposed.
+- 2026-12-01 — Plan approved.
+- 2026-12-01 — Started implementation on branch story/seo at 5a7d833.
+- 2026-12-01 — Steps 1-2 done. Step 2 route list comes from the content files, not the sitemap, because the sitemap lands in step 3; T4 checks the sitemap lists the same routes. Updated the home and 404 title assertions in layout.spec.ts to the R1 format.
+- 2026-12-01 — Steps 1-4 done. Share image rendered from design/og-default.html with the placeholder about entry: NH mark top left, name in Geist 600 ink, 96px accent rule, headline in muted, on #fbfbfa. Nathan to confirm the layout from public/og-default.png; re-render in content-migration.
+- 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
+- 2026-12-01 — Review approved.
+- 2026-12-01 — Released 0.7.0 as v0.7.0.

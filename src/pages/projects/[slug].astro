@@ -17,7 +17,7 @@ const { Content, headings } = await render(entry);
 const toc = headingsForToc(headings);
 ---
 
-<BaseLayout title={`${project.title} | Nathan Healea`} description={project.description}>
+<BaseLayout title={project.title} description={project.description}>
 	<nav class="crumbs" aria-label="Breadcrumb">
 		<ol>
 			<li><a href="/projects/">Projects</a></li>
