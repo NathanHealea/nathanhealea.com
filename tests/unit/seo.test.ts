@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildDescription, buildPerson, buildTitle } from '../../src/lib/seo';
+import { buildDescription, buildPerson, buildTitle, serializeJsonLd } from '../../src/lib/seo';
 
 describe('buildTitle', () => {
   it('buildTitle formats page and home titles', () => {
@@ -56,5 +56,16 @@ describe('buildPerson', () => {
       url: 'https://site.example/',
       sameAs: ['https://github.example/ada-example'],
     });
+  });
+});
+
+describe('serializeJsonLd', () => {
+  it('serializeJsonLd cannot close the script block', () => {
+    const value = { name: 'Ada </script><script>alert(1)</script>' };
+
+    const json = serializeJsonLd(value);
+
+    expect(json).not.toContain('<');
+    expect(JSON.parse(json)).toEqual(value);
   });
 });

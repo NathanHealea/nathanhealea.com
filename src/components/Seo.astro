@@ -1,6 +1,6 @@
 ---
 import { getAbout } from '../lib/collections';
-import { buildDescription, buildPerson, buildTitle } from '../lib/seo';
+import { buildDescription, buildPerson, buildTitle, serializeJsonLd } from '../lib/seo';
 
 interface Props {
 	title: string;
@@ -20,8 +20,7 @@ const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.ur
 const canonical = new URL(path, Astro.site).href;
 const image = new URL('/og-default.png', Astro.site).href;
 const imageAlt = `${about.name}, ${about.headline}`;
-// Escaping < keeps a "</script>" inside about content from closing the block early.
-const person = isHome ? JSON.stringify(buildPerson(about, canonical)).replaceAll('<', '\\u003c') : undefined;
+const person = isHome ? serializeJsonLd(buildPerson(about, canonical)) : undefined;
 ---
 
 <title>{pageTitle}</title>

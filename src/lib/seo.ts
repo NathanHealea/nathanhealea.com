@@ -11,6 +11,11 @@ export function buildDescription(text: string): string {
 	return (boundary > 0 ? cut.slice(0, boundary) : text.slice(0, DESCRIPTION_MAX)).trimEnd();
 }
 
+// Escaping < keeps a "</script>" inside a value from closing the script block early.
+export function serializeJsonLd(value: unknown): string {
+	return JSON.stringify(value).replaceAll('<', '\\u003c');
+}
+
 export interface Person {
 	'@context': 'https://schema.org';
 	'@type': 'Person';
