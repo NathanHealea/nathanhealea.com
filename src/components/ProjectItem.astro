@@ -5,9 +5,10 @@ import ProjectLinks from './ProjectLinks.astro';
 interface Props {
 	slug: string;
 	project: CollectionEntry<'projects'>['data'];
+	headingLevel?: 2 | 3;
 }
 
-const { slug, project } = Astro.props;
+const { slug, project, headingLevel = 2 } = Astro.props;
 ---
 
 <article class="project" data-reveal>
@@ -23,7 +24,17 @@ const { slug, project } = Astro.props;
 		}
 	</div>
 	<div class="main">
-		<h2><a href={`/projects/${slug}/`}>{project.title}</a></h2>
+		{
+			headingLevel === 3 ? (
+				<h3>
+					<a href={`/projects/${slug}/`}>{project.title}</a>
+				</h3>
+			) : (
+				<h2>
+					<a href={`/projects/${slug}/`}>{project.title}</a>
+				</h2>
+			)
+		}
 		<p class="description">{project.description}</p>
 		<ProjectLinks title={project.title} github={project.github} live={project.live} />
 	</div>
@@ -73,16 +84,19 @@ const { slug, project } = Astro.props;
 		font-size: 12px;
 	}
 
-	h2 {
+	h2,
+	h3 {
 		font-size: var(--text-card);
 		letter-spacing: var(--tracking-heading);
 	}
 
-	h2 a {
+	h2 a,
+	h3 a {
 		text-decoration: none;
 	}
 
-	h2 a:hover {
+	h2 a:hover,
+	h3 a:hover {
 		text-decoration: underline;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 4px;

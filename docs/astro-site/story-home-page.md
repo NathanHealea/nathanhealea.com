@@ -2,16 +2,16 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: planned      # planned | in-progress | changes-requested | staged | released
+status: released
 branch: story/home-page
-worktree_path:       # set by `wi start`
+worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
-approved:            # set by `wi approve`
+approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
-review_approved:     # set by `wi accept`
+version: 0.8.0
+review_approved: 2026-12-01
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.8.0
 ---
 
 # Home page
@@ -114,11 +114,13 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 
 ## Implementation plan
 
-1. [ ] Add the home selectors and fixed copy — touches `src/lib/home.ts`, `tests/unit/home.test.ts` — tests T1, T2, T3, T4, T7
-2. [ ] Add the compact variant to `ExperienceItem` (`compact` and `headingLevel` props) — touches `src/components/ExperienceItem.astro`, `tests/unit/experience-item.test.ts` — tests T5
-3. [ ] Build the sample-data interface window — touches `src/components/SampleWindow.astro`, `tests/unit/sample-window.test.ts` — tests T6
-4. [ ] Build the home page sections — touches `src/pages/index.astro`, `tests/e2e/home.spec.ts`, `tests/e2e/smoke.spec.ts` — tests T8, T9, T10, T11, T12, T13, T15, T16
-5. [ ] Add the header "Get in touch" button — touches `src/components/Header.astro`, `tests/e2e/layout.spec.ts` — tests T14
+1. [x] Add the home selectors and fixed copy — touches `src/lib/home.ts`, `tests/unit/home.test.ts` — tests T1, T2, T3, T4, T7
+2. [x] Add the compact variant to `ExperienceItem` (`compact` and `headingLevel` props) — touches `src/components/ExperienceItem.astro`, `tests/unit/experience-item.test.ts` — tests T5
+3. [x] Build the sample-data interface window — touches `src/components/SampleWindow.astro`, `tests/unit/sample-window.test.ts` — tests T6
+4. [x] Build the home page sections — touches `src/pages/index.astro`, `tests/e2e/home.spec.ts`, `tests/e2e/smoke.spec.ts` — tests T8, T9, T10, T11, T12, T13, T15, T16
+5. [x] Add the header "Get in touch" button — touches `src/components/Header.astro`, `tests/e2e/layout.spec.ts` — tests T14
+6. [x] Make the wordmark's accessible name contain its visible text at every width (WCAG 2.5.3) — touches `src/components/Header.astro`, `tests/e2e/layout.spec.ts` — review request
+7. [x] Add an optional heading level to `ProjectItem` and use h3 in `#work` (WCAG 1.3.1) — touches `src/components/ProjectItem.astro`, `src/pages/index.astro`, `tests/unit/project-item.test.ts`, `tests/e2e/home.spec.ts` — review request
 
 **Must not change:** `ExperienceItem` default rendering on `/experience/` (`h2`, details disclosure); `ProjectItem` markup; the content schemas in `src/content.config.ts`; the primary nav items; tokens in `src/styles/tokens.css` (new styles use existing tokens only, which `tokens.test.ts` enforces).
 
@@ -139,3 +141,17 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-10-31 — Planned.
 - 2026-11-20 — Re-planned against design system v2 and the product-grade home mockup: added hero window, about block, contact card and header button (R2–R4, R7–R10, R12); old R1–R5 carried forward as R1, R5, R6, R11.
 - 2026-11-23 — Nathan decided the open questions: name as h1, audit dashboard as hero window, contact lede without a reply promise.
+- 2026-12-01 — Plan approved.
+- 2026-12-01 — Started implementation on branch story/home-page at 5a7d833.
+- 2026-12-01 — Steps 1-4 done. Step 2 needed a follow-up fix: a dynamic heading tag dropped the space before the company span and changed /experience/ markup; explicit h2/h3 branches restore it, with a unit test. Step 4 also touched tests/e2e/layout.spec.ts: the tall-window footer test no longer visits / (now taller than 1440px). smoke.spec.ts needed no change. The mockup branch design/product-grade (9abb610) is not in this clone, so the page follows DESIGN-SYSTEM.md and the doc's mapping.
+- 2026-12-01 — Step 5 blocked on R10: at 320px the top row has 280px; wordmark 154 + toggle 44 + 'Get in touch' 120 + two 16px gaps = 350px. The planned 'Contact' fallback still needs ~293px with 8px gaps. Needs a decision before step 5 can finish.
+- 2026-12-01 — Decided (2026-12-01, Nathan): below 400px the header wordmark shows only the NH mark; the name text is visually hidden (font-size 0) so the link's accessible name stays 'Nathan Healea'. Reason: at 320px neither 'Get in touch' nor 'Contact' fits beside the full wordmark and toggle in 280px. T14 kept as written.
+- 2026-12-01 — Screenshot pass at 1440, 768, 390 and 320px in light and dark: hero window, two-column work grid, sticky experience heading, about block and contact card render with tokens only; 'Sample data' visible at every width; no overflow. A single featured card fills half the row at 1440 by design (two columns). Mockup itself unavailable for side-by-side comparison.
+- 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
+- 2026-12-01 — Changes requested: fix label-in-name on narrow wordmark and heading level of project titles under Selected work
+- 2026-12-01 — Resumed to address requested changes.
+- 2026-12-01 — Review changes requested by Nathan on 2026-12-01, added as steps 6 and 7: (6) wordmark accessible name must contain the visible text at every width, WCAG 2.5.3; (7) ProjectItem gets an optional heading level defaulting to h2, home #work uses h3, WCAG 1.3.1. Nathan's request authorizes changing ProjectItem despite the plan's must-not-change entry; /projects/ markup stays the same. Merged local v10 (seo release) into the branch; only conflict was the epic status table.
+- 2026-12-01 — Steps 6 and 7 done. /projects/ body markup is byte-identical before and after (only ProjectItem's scoped CSS gained h3 selectors); the unit test pins the default render.
+- 2026-12-01 — Staged: verification passed; version 0.7.0 → 0.8.0; no changelog file.
+- 2026-12-01 — Review approved.
+- 2026-12-01 — Released 0.8.0 as v0.8.0.

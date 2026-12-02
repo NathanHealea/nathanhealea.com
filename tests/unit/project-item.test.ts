@@ -27,6 +27,11 @@ async function render(slug: string, project: Project): Promise<string> {
   return container.renderToString(ProjectItem, { props: { slug, project } });
 }
 
+async function renderWithLevel(slug: string, project: Project, headingLevel?: 2 | 3): Promise<string> {
+  const container = await AstroContainer.create();
+  return container.renderToString(ProjectItem, { props: { slug, project, headingLevel } });
+}
+
 function text(html: string): string {
   return html.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
@@ -91,5 +96,30 @@ describe('ProjectItem renders title link, description, tech and links', () => {
     expect(hrefs(html)).toEqual(['/projects/tide-clock/']);
     expect(html).not.toMatch(/View on GitHub/);
     expect(html).not.toMatch(/Visit /);
+  });
+});
+
+describe('ProjectItem heading level', () => {
+  it('renders the title link in a single h3 and no h2 when headingLevel is 3', async () => {
+    const html = await renderWithLevel('lantern-board', linkedProject, 3);
+
+    expect(html).not.toMatch(/<h2\b/);
+    const headings = [...html.matchAll(/<h3\b[^>]*>([\s\S]*?)<\/h3>/g)].map((match) => match[1]);
+    expect(headings).toHaveLength(1);
+    const anchor = headings[0].trim().match(/^<a\b([^>]*)>([\s\S]*?)<\/a>$/);
+    expect(anchor).not.toBeNull();
+    expect(anchor![1]).toMatch(/\bhref="\/projects\/lantern-board\/"/);
+    expect(text(anchor![2])).toBe('Lantern Board');
+  });
+
+  // Raw markup check: /projects/ must keep the h2 with the link as its first child.
+  it('keeps the default render identical to headingLevel 2 with the link directly inside the h2', async () => {
+    const byDefault = await renderWithLevel('lantern-board', linkedProject);
+    const explicit = await renderWithLevel('lantern-board', linkedProject, 2);
+
+    expect(byDefault).toBe(explicit);
+    expect(byDefault).not.toMatch(/<h3\b/);
+    expect(byDefault.match(/<h2\b/g)).toHaveLength(1);
+    expect(byDefault).toMatch(/<h2\b[^>]*>\s*<a\b[^>]*\bhref="\/projects\/lantern-board\/"[^>]*>\s*Lantern Board\s*<\/a>\s*<\/h2>/);
   });
 });
