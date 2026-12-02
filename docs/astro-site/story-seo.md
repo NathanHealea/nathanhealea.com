@@ -2,7 +2,7 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: seo
-status: staged
+status: released
 branch: story/seo
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-seo
 created: 2026-10-31
@@ -11,7 +11,7 @@ commit_type:         # optional override for the release subject type (default: 
 version: 0.7.0
 review_approved: 2026-12-01
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.7.0
 ---
 
 # SEO metadata, sitemap, and structured data
@@ -105,3 +105,4 @@ Depends on `base-layout` (the `title` / `description` prop contract) and reads i
 - 2026-12-01 — Steps 1-4 done. Share image rendered from design/og-default.html with the placeholder about entry: NH mark top left, name in Geist 600 ink, 96px accent rule, headline in muted, on #fbfbfa. Nathan to confirm the layout from public/og-default.png; re-render in content-migration.
 - 2026-12-01 — Staged: verification passed; version 0.6.0 → 0.7.0; no changelog file.
 - 2026-12-01 — Review approved.
+- 2026-12-01 — Released 0.7.0 as v0.7.0.
