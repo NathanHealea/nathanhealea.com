@@ -8,7 +8,7 @@ const { showContact } = homeSections(await getFeaturedProjects(), (await getAbou
 
 <header class="site-header">
 	<div class="inner">
-		<a class="wordmark" href="/"><span class="mark" aria-hidden="true">NH</span>Nathan Healea</a>
+		<a class="wordmark" href="/"><span class="mark">NH</span> <span class="name">Nathan Healea</span></a>
 		<Nav />
 		<button class="theme-toggle" type="button" data-theme-toggle hidden>
 			<svg class="moon" viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
@@ -152,9 +152,16 @@ const { showContact } = homeSections(await getFeaturedProjects(), (await getAbou
 
 	@media (max-width: 400px) {
 		.wordmark {
-			gap: 0;
 			min-width: var(--spacing-tap);
-			font-size: 0;
+		}
+
+		.name {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
 		}
 	}
 
