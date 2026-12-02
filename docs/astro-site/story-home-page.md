@@ -2,11 +2,11 @@
 type: story
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: home-page
-status: planned      # planned | in-progress | changes-requested | staged | released
+status: in-progress
 branch: story/home-page
-worktree_path:       # set by `wi start`
+worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/story-home-page
 created: 2026-10-31
-approved:            # set by `wi approve`
+approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
 version:             # set by `wi stage`
 review_approved:     # set by `wi accept`
@@ -139,3 +139,5 @@ Unit tests under Vitest (`tests/unit/*.test.ts`), components rendered with `expe
 - 2026-10-31 — Planned.
 - 2026-11-20 — Re-planned against design system v2 and the product-grade home mockup: added hero window, about block, contact card and header button (R2–R4, R7–R10, R12); old R1–R5 carried forward as R1, R5, R6, R11.
 - 2026-11-23 — Nathan decided the open questions: name as h1, audit dashboard as hero window, contact lede without a reply promise.
+- 2026-12-01 — Plan approved.
+- 2026-12-01 — Started implementation on branch story/home-page at 5a7d833.
