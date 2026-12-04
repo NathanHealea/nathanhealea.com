@@ -2,13 +2,13 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: in-progress
+status: staged
 branch: task/content-migration
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
 approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
-version:             # set by `wi stage`
+version: 0.8.1
 review_approved:     # set by `wi accept`
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
@@ -80,7 +80,8 @@ There is still no portrait field, so the portrait slot shows initials (see Out o
 |----|--------|------|------|---------|
 | T1 | R1, R6 | Full verify suite | — (verify commands) | Build, typecheck and unit pass on real content; e2e passes on the fixture build |
 | T8 | R6 | `e2e reads the fixture content` | `tests/unit/content-integrity.test.ts` | The e2e content-root helper resolves to `tests/fixtures/content`, and that folder holds `placeholder-alpha` and `placeholder-beta` |
-| T2 | R2 | `no placeholder content ships` | `tests/unit/content-integrity.test.ts` | Reads `src/content/**` and `public/` file names; none contain "placeholder" (case-insensitive) |
+| T9 | R6 | `e2e builds into its own output folder` | `tests/unit/content-integrity.test.ts` | `astro.config.mjs` takes `outDir` from `ASTRO_OUT_DIR`; the Playwright web server env sets it to a folder other than `dist` (added at stage after a surviving mutant) |
+| T2 | R2 | `no placeholder content ships` | `tests/unit/content-integrity.test.ts` | No file name under `src/content/**` or `public/`, and no text file's contents there, contain "placeholder" (case-insensitive) |
 | T3 | R3 | Source mapping review | — (manual) | Progress log lists each content file with its source; Nathan approves |
 | T4 | R4 | Privacy review | — (manual, `a11y-privacy-auditor` at stage) | No FERPA, personnel, or personal contact data in content |
 | T5 | R5 | PDF accessibility check | — (manual) | Result recorded in progress log |
@@ -141,3 +142,9 @@ No banned words found in the source.
 - 2026-12-04 — Step 1 done. The e2e build runs from the Playwright webServer with CONTENT_ROOT and ASTRO_OUT_DIR set, rather than a package.json script, so plain 'playwright test' stays self-contained; package.json unchanged.
 - 2026-12-04 — Steps 2-6 done. Source mapping: about.md from hugo.toml [params] (author, headline, tagline, location, heroSubtitle capitalized as body; github, linkedin, email as social); skills grouped from the union of the experience and project tech lists; education [] and no resume. Experience: 10 files named <company>-<YYYY-MM>.md, one per data/experience.yaml role, checked field by field against the source with only the three planned em-dash fixes. Projects: grimify, grimdark, budget-commander from data/projects.yaml, checked against the source with only the budget-commander em-dash fix; order 1-3. mailto: contact@nathanhealea.com included (R8). Placeholders deleted; the e2e copy lives in tests/fixtures/content. --force dropped from the e2e build: a fixture build right after a real build showed only fixture entries.
 - 2026-12-04 — Step 7 done. og-default.png re-rendered: 'Nathan Healea' over 'Full-Stack Software Engineer'. Screenshots of / and /about/ at 1440 and 390px (reduced motion; without it, full-page captures leave reveal sections blank) show the headline and location on the status line, the tagline as hero lede, grimify and grimdark in Selected work, the three latest roles, the about block, and the Email/GitHub/LinkedIn contact card. About page omits education as planned.
+- 2026-12-04 — Cache check, reverse order: a real build right after an e2e build has only real projects in dist/ and no 'placeholder' anywhere in dist/. Both orders are clean without --force.
+- 2026-12-04 — Stage review, cycle 1. Security: no findings. Privacy: no findings (R4 holds). A11y MED, verified: at 320px, / and /projects/ have scrollWidth 354 because the unbreakable title grimdark.nathanhealea.com widens the project card (WCAG 1.4.10). The fix belongs in src/components/ProjectItem.astro, which this plan says must not change: needs Nathan's call. Code review MED, verified, VOICE items not flagged at planning: 'craft' in the budget-commander description (VOICE requires 'built' over 'crafted'), 'Eleven years' in the about body and 'a team of six' in American Express (VOICE: digits for counts), 'managed users' in Providence (VOICE: 'people who use it' over 'users'; arguable, since these are accounts). Copy left unchanged pending Nathan's decision.
+- 2026-12-04 — Review cycle 1 fixes. Nathan approved fixing reflow in this item: 5246d3d adds overflow-wrap: anywhere to the project title link (ProjectItem.astro) and the breadcrumb's current item ([slug].astro), plus fixture placeholder-gamma with a long hyphen-free hostname title so the e2e 320px checks cover it. Real build: every route is 320px wide at 320px. 448757d corrects the banned-list comment (code-review LOW). Proposed new bug, not fixed here: the BaseLayout reveal script decides 'already on screen' before web fonts load; when a font swap moves a reveal block across the fold, it fades in while visible. Seen on the fixture projects page with the footer at 918px before the swap and 859px after, in a 900px window; the real build's footer sits at 1114px and is unaffected. The gamma fixture's description is long to keep its footer clear of that edge. VOICE copy items stay open for Nathan.
+- 2026-12-04 — Test audit: 14 of 15 mutants killed. The survivor (outDir hardcoded to dist: 78/78 e2e green while dist/ took the fixtures) is now caught by T9. T2 widened to file contents to match R2; the 'Placeholder copy.' mutant is now killed. Left for Nathan: banned-word matching is whole-word, so inflections ('crafted', 'Leveraged') pass.
+- 2026-12-04 — First stage computed 0.7.1 from a stale origin/v10 (home-page 0.8.0 unpushed). Nathan approved pushing v10; the local stage commit was undone and the item re-staged.
+- 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
