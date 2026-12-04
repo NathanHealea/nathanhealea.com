@@ -93,6 +93,8 @@ const { slug, project, headingLevel = 2 } = Astro.props;
 	h2 a,
 	h3 a {
 		text-decoration: none;
+		/* break-word does not lower min-content width, so a hostname title still widens the grid track. */
+		overflow-wrap: anywhere;
 	}
 
 	h2 a:hover,

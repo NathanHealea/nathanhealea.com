@@ -1,20 +1,25 @@
 ---
-name: Placeholder Name
-headline: Placeholder Headline
-tagline: Placeholder tagline until real content is entered.
-location: Placeholder City
+name: Nathan Healea
+headline: Full-Stack Software Engineer
+tagline: Building thoughtful web experiences with React, TypeScript, and Node.js.
+location: Eugene, OR
 social:
-  - label: Placeholder GitHub
-    url: https://github.com/example
+  - label: GitHub
+    url: https://github.com/NathanHealea
+  - label: LinkedIn
+    url: https://linkedin.com/in/nathanhealea
+  - label: Email
+    url: mailto:contact@nathanhealea.com
 skills:
-  - group: Placeholder Languages
-    items: [TypeScript, JavaScript]
-  - group: Placeholder Tools
-    items: [Astro]
-education:
-  - school: Placeholder University
-    credential: Placeholder Degree
-    year: 2014
+  - group: Languages
+    items: [TypeScript, JavaScript, C#, PHP, Python, SQL, HTML/CSS, SCSS]
+  - group: Frameworks
+    items: [React, Next.js, Angular, Node.js, Express, .NET, .NET Core, Drupal, Bootstrap, jQuery]
+  - group: Cloud and data
+    items: [Azure, AWS, Auth0, MSSQL, MySQL, PostgreSQL, Cosmos DB, Google Maps API]
+  - group: Tools
+    items: [Git, Docker, Jest, Jira, Azure DevOps]
+education: []
 ---
 
-Placeholder bio. Real content replaces this file.
+12 years shipping web applications across finance, healthcare, and higher education with React, TypeScript, Node.js, and Azure.

@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { CONTENT_DIR } from './content-root';
 
 const ROUTE = '/about/';
-const ABOUT_FILE = resolve(import.meta.dirname, '../../src/content/about/about.md');
+const ABOUT_FILE = resolve(CONTENT_DIR, 'about/about.md');
 
 interface About {
   name: string;

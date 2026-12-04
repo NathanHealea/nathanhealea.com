@@ -2,6 +2,8 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const CONTENT_ROOT = process.env.CONTENT_ROOT ?? './src/content';
+
 const httpsUrl = z.url({ protocol: /^https$/ });
 const SITE_ORIGIN = 'https://site.invalid';
 
@@ -51,17 +53,17 @@ export const aboutSchema = z.strictObject({
 });
 
 const experience = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/experience' }),
+  loader: glob({ pattern: '**/*.md', base: `${CONTENT_ROOT}/experience` }),
   schema: experienceSchema,
 });
 
 const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
+  loader: glob({ pattern: '**/*.md', base: `${CONTENT_ROOT}/projects` }),
   schema: projectSchema,
 });
 
 const about = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/about' }),
+  loader: glob({ pattern: '**/*.md', base: `${CONTENT_ROOT}/about` }),
   schema: aboutSchema,
 });
 

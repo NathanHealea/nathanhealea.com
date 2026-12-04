@@ -4,9 +4,10 @@ import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { formatRange } from '../../src/lib/content';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { CONTENT_DIR } from './content-root';
 
 const ROUTE = '/experience/';
-const EXPERIENCE_DIR = resolve(import.meta.dirname, '../../src/content/experience');
+const EXPERIENCE_DIR = resolve(CONTENT_DIR, 'experience');
 
 interface Role {
   company: string;

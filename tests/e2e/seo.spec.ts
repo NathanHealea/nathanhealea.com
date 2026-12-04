@@ -2,10 +2,11 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
 import { expect, test, type Page } from '@playwright/test';
+import { CONTENT_DIR } from './content-root';
 
 const SITE = 'https://nathanhealea.com';
-const PROJECTS_DIR = resolve(import.meta.dirname, '../../src/content/projects');
-const ABOUT_FILE = resolve(import.meta.dirname, '../../src/content/about/about.md');
+const PROJECTS_DIR = resolve(CONTENT_DIR, 'projects');
+const ABOUT_FILE = resolve(CONTENT_DIR, 'about/about.md');
 
 interface About {
   name: string;

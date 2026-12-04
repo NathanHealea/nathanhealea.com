@@ -3,9 +3,10 @@ import { basename, resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { CONTENT_DIR } from './content-root';
 
 const INDEX = '/projects/';
-const PROJECTS_DIR = resolve(import.meta.dirname, '../../src/content/projects');
+const PROJECTS_DIR = resolve(CONTENT_DIR, 'projects');
 
 interface Project {
   slug: string;

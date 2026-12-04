@@ -3,10 +3,11 @@ import { basename, resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
 import { expect, test, type Locator } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { CONTENT_DIR } from './content-root';
 
 const LAYOUT_ROUTES = ['/', '/404'];
 const REVEAL_ROUTES = ['/', '/experience/', '/projects/', '/about/', '/404'];
-const PROJECT_ROUTES = readdirSync(resolve(import.meta.dirname, '../../src/content/projects'))
+const PROJECT_ROUTES = readdirSync(resolve(CONTENT_DIR, 'projects'))
   .filter((file) => file.endsWith('.md'))
   .map((file) => `/projects/${basename(file, '.md')}/`);
 const EVERY_ROUTE = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/about/', '/this-page-does-not-exist/'];
@@ -349,7 +350,7 @@ test.describe('at 320px', () => {
 });
 
 test('header offers get in touch', async ({ page }) => {
-  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const aboutSource = readFileSync(resolve(CONTENT_DIR, 'about/about.md'), 'utf8');
   const social = parseFrontmatter(aboutSource).frontmatter.social as { label: string; url: string }[];
   expect(social.length).toBeGreaterThan(0);
 
@@ -395,7 +396,7 @@ test('header offers get in touch', async ({ page }) => {
 });
 
 test('footer social links have names', async ({ page }) => {
-  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const aboutSource = readFileSync(resolve(CONTENT_DIR, 'about/about.md'), 'utf8');
   const social = parseFrontmatter(aboutSource).frontmatter.social as { label: string; url: string }[];
   expect(social.length).toBeGreaterThan(0);
 
@@ -415,7 +416,7 @@ test('footer social links have names', async ({ page }) => {
 });
 
 test('footer shows location', async ({ page }) => {
-  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const aboutSource = readFileSync(resolve(CONTENT_DIR, 'about/about.md'), 'utf8');
   const { name, location } = parseFrontmatter(aboutSource).frontmatter as { name: string; location: string };
   expect(location).toMatch(/\S/);
 
@@ -483,7 +484,7 @@ test('every keyboard stop shows a focus ring with 3:1 contrast', async ({ page }
 });
 
 test('layout renders the page title and description', async ({ page }) => {
-  const aboutSource = readFileSync(resolve(import.meta.dirname, '../../src/content/about/about.md'), 'utf8');
+  const aboutSource = readFileSync(resolve(CONTENT_DIR, 'about/about.md'), 'utf8');
   const { name, headline } = parseFrontmatter(aboutSource).frontmatter as { name: string; headline: string };
 
   await page.goto('/');

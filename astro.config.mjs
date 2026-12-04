@@ -5,5 +5,6 @@ import { defineConfig } from 'astro/config';
 // https://astro.build/config
 export default defineConfig({
   site: 'https://nathanhealea.com',
+  outDir: process.env.ASTRO_OUT_DIR ?? './dist',
   integrations: [sitemap()],
 });
