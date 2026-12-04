@@ -2,7 +2,7 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: staged
+status: released
 branch: task/content-migration
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
@@ -11,7 +11,7 @@ commit_type:         # optional override for the release subject type (default: 
 version: 0.8.1
 review_approved: 2026-12-04
 pr:                  # set by `wi pr`
-tag:                 # set by `wi release`; the tag sits on the branch's last commit
+tag: v0.8.1
 ---
 
 # Enter real content from source files
@@ -154,3 +154,4 @@ No banned words found in the source.
 - 2026-12-04 — Step 8 added and done for the review changes; 'managed users' kept as Nathan decided. Re-staging.
 - 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
 - 2026-12-04 — Review approved.
+- 2026-12-04 — Released 0.8.1 as v0.8.1.
