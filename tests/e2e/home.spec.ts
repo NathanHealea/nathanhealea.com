@@ -5,11 +5,12 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import { aboutFacts, initials } from '../../src/lib/about';
 import { homeCopy, homeSections } from '../../src/lib/home';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { CONTENT_DIR } from './content-root';
 
 const ROUTE = '/';
-const ABOUT_FILE = resolve(import.meta.dirname, '../../src/content/about/about.md');
-const EXPERIENCE_DIR = resolve(import.meta.dirname, '../../src/content/experience');
-const PROJECTS_DIR = resolve(import.meta.dirname, '../../src/content/projects');
+const ABOUT_FILE = resolve(CONTENT_DIR, 'about/about.md');
+const EXPERIENCE_DIR = resolve(CONTENT_DIR, 'experience');
+const PROJECTS_DIR = resolve(CONTENT_DIR, 'projects');
 
 interface About {
   name: string;

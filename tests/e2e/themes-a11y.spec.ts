@@ -2,8 +2,9 @@ import { readdirSync } from 'node:fs';
 import { basename, resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from './helpers/a11y';
+import { CONTENT_DIR } from './content-root';
 
-const PROJECT_ROUTES = readdirSync(resolve(import.meta.dirname, '../../src/content/projects'))
+const PROJECT_ROUTES = readdirSync(resolve(CONTENT_DIR, 'projects'))
   .filter((file) => file.endsWith('.md'))
   .map((file) => `/projects/${basename(file, '.md')}/`);
 const ROUTES = ['/', '/experience/', '/projects/', ...PROJECT_ROUTES, '/about/', '/this-page-does-not-exist/'];
