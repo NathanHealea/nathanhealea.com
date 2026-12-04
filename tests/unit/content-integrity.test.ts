@@ -8,7 +8,8 @@ const projectRoot = resolve(import.meta.dirname, '../..');
 const contentRoot = join(projectRoot, 'src', 'content');
 const publicRoot = join(projectRoot, 'public');
 
-// Copied verbatim from the BANNED line in design/VOICE.md (Vocabulary).
+// From the BANNED line in design/VOICE.md. Its global blacklist (copy-system §3) is not in the repo, so it is not checked;
+// "solutions" is banned in every sense, though VOICE bans only the noun for work.
 const bannedWords = [
   'passionate',
   'journey',
