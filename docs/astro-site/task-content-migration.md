@@ -2,7 +2,7 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: changes-requested
+status: in-progress
 branch: task/content-migration
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
@@ -99,6 +99,7 @@ There is still no portrait field, so the portrait slot shows initials (see Out o
 5. [x] Enter project entries from source files — touches `src/content/projects/*.md` — tests T1
 6. [x] Delete the remaining placeholders from `src/content` and record the source mapping — touches `src/content/**/placeholder-*.md` — tests T2, T3, T4
 7. [x] Re-render the share image and screenshot the real copy in place — touches `public/og-default.png` — tests T7
+8. [x] Apply the review copy changes: "12 years shipping", "a team of 6", "build competitive decks" — touches `src/content/about/about.md`, `src/content/experience/american-express-2020-09.md`, `src/content/projects/budget-commander.md` — tests T1, T6
 
 **Must not change:** Schemas, components, and pages. In the e2e specs only the content-root path changes; no assertion is loosened.
 
@@ -149,3 +150,5 @@ No banned words found in the source.
 - 2026-12-04 — First stage computed 0.7.1 from a stale origin/v10 (home-page 0.8.0 unpushed). Nathan approved pushing v10; the local stage commit was undone and the item re-staged.
 - 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
 - 2026-12-04 — Changes requested: Nathan: fix VOICE copy, then release. budget-commander 'craft competitive decks' -> 'build competitive decks'; about body 'Eleven years shipping' -> '12 years shipping' (stale and VOICE numerals); American Express 'a team of six' -> 'a team of 6'. Keep 'managed users' (accounts).
+- 2026-12-04 — Resumed to address requested changes.
+- 2026-12-04 — Step 8 added and done for the review changes; 'managed users' kept as Nathan decided. Re-staging.
