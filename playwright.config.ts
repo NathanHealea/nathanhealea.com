@@ -17,7 +17,7 @@ export default defineConfig({
   webServer: {
     // --ignore-lock keeps astro preview in the foreground; Astro 7 otherwise
     // detaches when it detects an agent shell, and Playwright reads that as a crash.
-    command: `npm run build -- --force && npm run preview -- --port ${port} --ignore-lock`,
+    command: `npm run build && npm run preview -- --port ${port} --ignore-lock`,
     env: e2eEnv,
     url: `http://localhost:${port}`,
     timeout: 180_000,
