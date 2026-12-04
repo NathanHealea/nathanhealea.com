@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseFrontmatter } from '@astrojs/internal-helpers/frontmatter';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CONTENT_DIR } from '../e2e/content-root';
 
 const projectRoot = resolve(import.meta.dirname, '../..');
@@ -76,6 +76,37 @@ describe('no placeholder content ships', () => {
     const shipped = [...listFiles(contentRoot), ...listFiles(publicRoot)];
 
     expect(shipped.filter((file) => /placeholder/i.test(file))).toEqual([]);
+  });
+
+  it('has no text file under src/content or public whose contents say "placeholder"', () => {
+    const textFiles = [...listFiles(contentRoot), ...listFiles(publicRoot)].filter((file) =>
+      /\.(md|txt|svg|xml|json|webmanifest)$/.test(file),
+    );
+
+    expect(textFiles.filter((file) => /placeholder/i.test(readFileSync(join(projectRoot, file), 'utf8')))).toEqual([]);
+  });
+});
+
+describe('e2e builds into its own output folder', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  it('astro.config takes outDir from ASTRO_OUT_DIR', async () => {
+    vi.stubEnv('ASTRO_OUT_DIR', './dist-probe');
+    vi.resetModules();
+    const { default: config } = await import('../../astro.config.mjs');
+
+    expect(config.outDir).toBe('./dist-probe');
+  });
+
+  it('the Playwright web server builds and serves somewhere other than dist', async () => {
+    const { default: config } = await import('../../playwright.config');
+    const env = (Array.isArray(config.webServer) ? config.webServer[0] : config.webServer)?.env ?? {};
+
+    expect(env.ASTRO_OUT_DIR).toBeDefined();
+    expect(resolve(projectRoot, env.ASTRO_OUT_DIR ?? '')).not.toBe(resolve(projectRoot, 'dist'));
   });
 });
 
