@@ -2,7 +2,7 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: in-progress
+status: staged
 branch: task/content-migration
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
@@ -152,3 +152,4 @@ No banned words found in the source.
 - 2026-12-04 — Changes requested: Nathan: fix VOICE copy, then release. budget-commander 'craft competitive decks' -> 'build competitive decks'; about body 'Eleven years shipping' -> '12 years shipping' (stale and VOICE numerals); American Express 'a team of six' -> 'a team of 6'. Keep 'managed users' (accounts).
 - 2026-12-04 — Resumed to address requested changes.
 - 2026-12-04 — Step 8 added and done for the review changes; 'managed users' kept as Nathan decided. Re-staging.
+- 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
