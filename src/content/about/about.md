@@ -22,4 +22,4 @@ skills:
 education: []
 ---
 
-Eleven years shipping web applications across finance, healthcare, and higher education with React, TypeScript, Node.js, and Azure.
+12 years shipping web applications across finance, healthcare, and higher education with React, TypeScript, Node.js, and Azure.
