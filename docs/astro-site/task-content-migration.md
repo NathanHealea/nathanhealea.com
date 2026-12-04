@@ -9,7 +9,7 @@ created: 2026-10-31
 approved: 2026-12-01
 commit_type:         # optional override for the release subject type (default: story=feat, bug=fix, task=chore)
 version: 0.8.1
-review_approved:     # set by `wi accept`
+review_approved: 2026-12-04
 pr:                  # set by `wi pr`
 tag:                 # set by `wi release`; the tag sits on the branch's last commit
 ---
@@ -153,3 +153,4 @@ No banned words found in the source.
 - 2026-12-04 — Resumed to address requested changes.
 - 2026-12-04 — Step 8 added and done for the review changes; 'managed users' kept as Nathan decided. Re-staging.
 - 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
+- 2026-12-04 — Review approved.
