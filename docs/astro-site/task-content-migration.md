@@ -2,7 +2,7 @@
 type: task
 epic: astro-site    # removed by `wi new` when there is no parent epic
 slug: content-migration
-status: staged
+status: changes-requested
 branch: task/content-migration
 worktree_path: /home/nathan/development/nathanhealea-com/nathanhealea-com-worktrees/task-content-migration
 created: 2026-10-31
@@ -148,3 +148,4 @@ No banned words found in the source.
 - 2026-12-04 — Test audit: 14 of 15 mutants killed. The survivor (outDir hardcoded to dist: 78/78 e2e green while dist/ took the fixtures) is now caught by T9. T2 widened to file contents to match R2; the 'Placeholder copy.' mutant is now killed. Left for Nathan: banned-word matching is whole-word, so inflections ('crafted', 'Leveraged') pass.
 - 2026-12-04 — First stage computed 0.7.1 from a stale origin/v10 (home-page 0.8.0 unpushed). Nathan approved pushing v10; the local stage commit was undone and the item re-staged.
 - 2026-12-04 — Staged: verification passed; version 0.8.0 → 0.8.1; no changelog file.
+- 2026-12-04 — Changes requested: Nathan: fix VOICE copy, then release. budget-commander 'craft competitive decks' -> 'build competitive decks'; about body 'Eleven years shipping' -> '12 years shipping' (stale and VOICE numerals); American Express 'a team of six' -> 'a team of 6'. Keep 'managed users' (accounts).
